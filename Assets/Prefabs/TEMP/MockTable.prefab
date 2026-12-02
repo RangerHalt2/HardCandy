@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 7586282474585207079}
   - component: {fileID: 976905579181383087}
   - component: {fileID: 2033380752984636076}
+  - component: {fileID: 6707949039522807694}
   m_Layer: 7
   m_Name: MockTable
   m_TagString: Untagged
@@ -448,8 +449,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandyController
   ingredients: []
   candyPrefab: {fileID: 7296005144126031283, guid: 1d85baa81ddd905439a45d8b4fdfab96, type: 3}
+  recipeBook: {fileID: 11400000, guid: 2f8de20545d6212499c9682f15b1bd81, type: 2}
   candyTransform: {fileID: 2505406332935288123}
   stationCamera: {fileID: 1285820973612743434}
+  isCrafting: 0
+  craftConfirmPopup: {fileID: 0}
+  craftButton: {fileID: 0}
+  cancelButton: {fileID: 0}
+  craftingSteps: []
   dragZone: {fileID: 4840828286615000221}
   potTrigger: {fileID: 7270082477517031370}
 --- !u!114 &2033380752984636076
@@ -469,6 +476,29 @@ MonoBehaviour:
   inventorySlots:
   - {fileID: 1728565212819957600}
   - {fileID: 6639553174156104364}
+--- !u!114 &6707949039522807694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8732871362934530871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0b9f8835baf2541b65ae439970bb9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StirStep
+  stepCamera: {fileID: 0}
+  potCenter: {fileID: 4735324037840945785}
+  stirRadius: 0.3
+  deadZone: 0.25
+  spoon: {fileID: 0}
+  spoonHeight: 0
+  degreesToComplete: 1080
+  maxDegreesPerSecond: 540
+  stirUI: {fileID: 0}
+  progressBar: {fileID: 0}
+  progressText: {fileID: 0}
 --- !u!1 &8855780818649726506
 GameObject:
   m_ObjectHideFlags: 0

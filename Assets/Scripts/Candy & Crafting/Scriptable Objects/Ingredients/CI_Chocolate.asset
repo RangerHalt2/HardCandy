@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eae30b87e8be8645bc9e08e001043f2, type: 3}
   m_Name: CI_Chocolate
   m_EditorClassIdentifier: Assembly-CSharp::CandyItem_ScriptableObjects
-  IngredientName: Bag of Sugar
+  IngredientName: Chocolate
+  Type: 0
   IngredientTraits:
   - {fileID: 11400000, guid: cafa91f80272ba242a9b680ca34ad54d, type: 2}
   model: {fileID: -3710946204072402593, guid: 01d3e6a9b8b8e87498801f2e8810f243, type: 3}

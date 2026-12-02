@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using static UnityEngine.UI.Image;
 
 public class CandyController : MonoBehaviour, IInteractable
@@ -9,12 +10,20 @@ public class CandyController : MonoBehaviour, IInteractable
 
     [SerializeField] private List<GameObject> ingredients;
     [SerializeField] private GameObject candyPrefab;
+    [SerializeField] private CandyRecipeBook_ScriptableObjects recipeBook;
     [SerializeField] private Transform candyTransform;
 
     private Camera playerCamera;
     [SerializeField] private Camera stationCamera;
 
     [SerializeField] private bool isCrafting = false;
+    [SerializeField] private GameObject craftConfirmPopup;
+    [SerializeField] private Button craftButton;
+    [SerializeField] private Button cancelButton;
+
+    [SerializeField] private List<CraftingStep> craftingSteps = new List<CraftingStep>();
+    private int currentStep = -1;
+    private bool IsInCraftingStep => currentStep >= 0;
 
     private Camera cam;
     private LayerMask ingredientLayer;
@@ -57,8 +66,8 @@ public class CandyController : MonoBehaviour, IInteractable
     private void Update()
     {
         HandleIngredientPickUp();
-        HandleCreateCandy();
         HandleEarlyExit();
+        if (IsInCraftingStep) UpdateCraftButton();
     }
 
     #region Add Ingredients
@@ -67,29 +76,139 @@ public class CandyController : MonoBehaviour, IInteractable
 
     #region Pot Collision Handling
     [SerializeField] private TriggerRelay potTrigger;
-    void OnEnable() => potTrigger.Entered += OnPotEntered;
-    void OnDisable() => potTrigger.Entered -= OnPotEntered;
+    void OnEnable()
+    {
+        potTrigger.Entered += OnPotEntered;
+        if (craftButton != null) craftButton.onClick.AddListener(CraftCandy);
+        if (cancelButton != null) cancelButton.onClick.AddListener(CancelCraft);
+        foreach (CraftingStep step in craftingSteps)
+        {
+            if (step != null) step.Completed += OnStepCompleted;
+        }
+    }
+
+    void OnDisable()
+    {
+        potTrigger.Entered -= OnPotEntered;
+        if (craftButton != null) craftButton.onClick.RemoveListener(CraftCandy);
+        if (cancelButton != null) cancelButton.onClick.RemoveListener(CancelCraft);
+        foreach (CraftingStep step in craftingSteps)
+        {
+            if (step != null) step.Completed -= OnStepCompleted;
+        }
+    }
     void OnPotEntered(Collider other)
     {
         if (!isCrafting) return;
         if (other.gameObject.CompareTag("Ingredient"))
         {
+            if (ingredients.Contains(other.gameObject)) return;
+
+            RemoveFromStash(other.gameObject);
             ingredients.Add(other.gameObject);
             other.gameObject.SetActive(false);
+
+            UpdateCraftButton();
         }
+    }
+    private void RemoveFromStash(GameObject ingredient)
+    {
+        ItemStash stash = GetComponent<ItemStash>();
+        if (stash == null) return;
+
+        for (int i = 0; i < stash.inventory.Length; i++)
+        {
+            GameObject item = stash.inventory[i];
+            if (item == null) continue;
+
+            if (item == ingredient || ingredient.transform.IsChildOf(item.transform))
+            {
+                stash.SetItem(i, null);
+                return;
+            }
+        }
+    }
+
+    private void ClearPot()
+    {
+        foreach (GameObject ingredient in ingredients)
+        {
+            if (ingredient != null) Destroy(ingredient);
+        }
+        ingredients.Clear();
     }
     #endregion
 
     #region Create Candy
 
-    private void HandleCreateCandy()
+    public void CraftCandy()
     {
-        if (ingredients.Count < 2) return;
+        if (IsInCraftingStep)
+        {
+            craftingSteps[currentStep].Confirm();
+            return;
+        }
 
-        GameObject newCandy = Instantiate(candyPrefab, candyTransform.position, Quaternion.identity);
+        if (!CanCraft()) return;
+
+        currentStep = -1;
+        StartNextStep();
+    }
+
+    private void StartNextStep()
+    {
+        currentStep++;
+        while (currentStep < craftingSteps.Count && craftingSteps[currentStep] == null) currentStep++;
+
+        if (currentStep >= craftingSteps.Count)
+        {
+            currentStep = -1;
+            FinishCandy();
+            return;
+        }
+
+        craftingSteps[currentStep].Begin(stationCamera);
+    }
+
+    private void OnStepCompleted(CraftingStep step)
+    {
+        if (!IsInCraftingStep || craftingSteps[currentStep] != step) return;
+        StartNextStep();
+    }
+
+    private void AbortCraftingStep()
+    {
+        if (!IsInCraftingStep) return;
+
+        CraftingStep step = craftingSteps[currentStep];
+        currentStep = -1;
+        if (step != null) step.Abort();
+    }
+
+    private void FinishCandy()
+    {
+        List<CandyItem_ScriptableObjects> potIngredients = GetPotIngredients();
+
+        GameObject prefabToSpawn = candyPrefab;
+        string candyName = BuildGenericCandyName(potIngredients);
+
+        if (recipeBook != null && recipeBook.TryFindRecipe(potIngredients, out CandyRecipe_ScriptableObjects recipe))
+        {
+            if (recipe.CandyPrefab != null) prefabToSpawn = recipe.CandyPrefab;
+            if (!string.IsNullOrWhiteSpace(recipe.CandyName)) candyName = recipe.CandyName;
+        }
+
+        GameObject newCandy = Instantiate(prefabToSpawn, candyTransform.position, Quaternion.identity);
         Candy candyRef = newCandy.GetComponent<Candy>();
-        candyRef.CandyName = DetermineCandyName();
-        candyRef.traits = ApplyTraits();
+        if (candyRef != null)
+        {
+            candyRef.CandyName = candyName;
+            candyRef.traits = CollectTraits(potIngredients);
+        }
+        else
+        {
+            Debug.LogError($"CANDY CONTROLLER - {prefabToSpawn.name} has no Candy component; name and traits not applied.");
+        }
 
         ItemStash stashedInventory = GetComponent<ItemStash>();
         for (int i = 0; i < stashedInventory.inventory.Length; i++)
@@ -97,50 +216,122 @@ public class CandyController : MonoBehaviour, IInteractable
             stashedInventory.inventory[i] = null;
         }
 
-        ingredients.Clear();
+        ClearPot();
         Exit();
     }
 
-    private List<Traits_ScriptableObjects> ApplyTraits()
+    public void CancelCraft()
     {
-        List<Traits_ScriptableObjects> ret = new List<Traits_ScriptableObjects>();
+        if (!isCrafting) return;
+        ClearPot();
+        Exit();
+    }
+
+    private bool CanCraft()
+    {
+        return isCrafting
+            && HasIngredientOfType(IngredientType.Base)
+            && HasIngredientOfType(IngredientType.Enhancer);
+    }
+
+    private bool HasIngredientOfType(IngredientType type)
+    {
         foreach (GameObject ingredient in ingredients)
         {
-            CandyIngredient candyIngredient = ingredient.GetComponent<CandyIngredient>();
-            CandyItem_ScriptableObjects candyIngredientScriptable = candyIngredient.candyIngredient;
+            if (ingredient == null) continue;
 
-            foreach (Traits_ScriptableObjects trait in candyIngredientScriptable.IngredientTraits)
+            CandyIngredient candyIngredient = ingredient.GetComponent<CandyIngredient>();
+            if (candyIngredient == null || candyIngredient.candyIngredient == null) continue;
+
+            if (candyIngredient.candyIngredient.Type == type) return true;
+        }
+        return false;
+    }
+
+    private void SetCraftConfirmPopup(bool visible)
+    {
+        if (craftConfirmPopup != null) craftConfirmPopup.SetActive(visible);
+    }
+
+    private void UpdateCraftButton()
+    {
+        if (craftButton == null) return;
+
+        craftButton.interactable = IsInCraftingStep
+            ? craftingSteps[currentStep].CanConfirm
+            : CanCraft();
+    }
+
+    private List<CandyItem_ScriptableObjects> GetPotIngredients()
+    {
+        List<CandyItem_ScriptableObjects> ret = new List<CandyItem_ScriptableObjects>();
+        foreach (GameObject ingredient in ingredients)
+        {
+            if (ingredient == null) continue;
+
+            CandyIngredient candyIngredient = ingredient.GetComponent<CandyIngredient>();
+            if (candyIngredient != null && candyIngredient.candyIngredient != null)
             {
-                if (trait != null)
-                {
-                    ret.Add(trait);
-                }
+                ret.Add(candyIngredient.candyIngredient);
             }
         }
         return ret;
     }
 
-    private string DetermineCandyName()
+    private List<Traits_ScriptableObjects> CollectTraits(List<CandyItem_ScriptableObjects> potIngredients)
     {
-        string ret = "";
-
-        foreach (GameObject ingredient in ingredients)
+        List<Traits_ScriptableObjects> ret = new List<Traits_ScriptableObjects>();
+        foreach (CandyItem_ScriptableObjects ingredient in potIngredients)
         {
-            CandyIngredient candyIngredient = ingredient.GetComponent<CandyIngredient>();
-            CandyItem_ScriptableObjects candyIngredientScriptable = candyIngredient.candyIngredient;
-            
-            foreach(Traits_ScriptableObjects trait in candyIngredientScriptable.IngredientTraits)
+            if (ingredient.IngredientTraits == null) continue;
+
+            foreach (Traits_ScriptableObjects trait in ingredient.IngredientTraits)
             {
-                if (trait != null)
-                {
-                    ret += trait.TraitNameMod;
-                    ret += " ";
-                }
+                if (trait != null && !ret.Contains(trait)) ret.Add(trait);
             }
         }
-        ret += "Candy";
-
         return ret;
+    }
+
+    private string BuildGenericCandyName(List<CandyItem_ScriptableObjects> potIngredients)
+    {
+        string baseName = "Candy";
+        CandyItem_ScriptableObjects baseIngredient = potIngredients.Find(i => i.Type == IngredientType.Base);
+        if (baseIngredient != null)
+        {
+            baseName = string.IsNullOrWhiteSpace(baseIngredient.BaseCandyName)
+                ? baseIngredient.IngredientName
+                : baseIngredient.BaseCandyName;
+        }
+
+        List<string> modifiers = new List<string>();
+        AddNameModifiers(potIngredients, IngredientType.Enhancer, modifiers);
+        AddNameModifiers(potIngredients, IngredientType.Topping, modifiers);
+
+        if (modifiers.Count == 0) return baseName;
+        return $"{JoinModifiers(modifiers)} {baseName}";
+    }
+
+    private void AddNameModifiers(List<CandyItem_ScriptableObjects> potIngredients, IngredientType type, List<string> modifiers)
+    {
+        foreach (CandyItem_ScriptableObjects ingredient in potIngredients)
+        {
+            if (ingredient.Type != type || ingredient.IngredientTraits == null) continue;
+
+            foreach (Traits_ScriptableObjects trait in ingredient.IngredientTraits)
+            {
+                if (trait == null || string.IsNullOrWhiteSpace(trait.TraitNameMod)) continue;
+                if (!modifiers.Contains(trait.TraitNameMod)) modifiers.Add(trait.TraitNameMod);
+            }
+        }
+    }
+
+    private string JoinModifiers(List<string> modifiers)
+    {
+        if (modifiers.Count == 1) return modifiers[0];
+
+        string allButLast = string.Join(", ", modifiers.GetRange(0, modifiers.Count - 1));
+        return $"{allButLast} and {modifiers[modifiers.Count - 1]}";
     }
 
     #endregion
@@ -178,10 +369,15 @@ public class CandyController : MonoBehaviour, IInteractable
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         isCrafting = true;
+
+        SetCraftConfirmPopup(true);
+        UpdateCraftButton();
     }
 
     private void Exit()
     {
+        AbortCraftingStep();
+        SetCraftConfirmPopup(false);
         stationCamera.enabled = false;
         playerCamera.enabled = true;
 
@@ -209,7 +405,8 @@ public class CandyController : MonoBehaviour, IInteractable
     {
         if(m_handler != null && m_handler.EscapeTriggered && isCrafting)
         {
-            Exit();
+            if (IsInCraftingStep) CancelCraft();
+            else Exit();
         }
     }
     #endregion
@@ -217,7 +414,7 @@ public class CandyController : MonoBehaviour, IInteractable
     #region Ingredient PickUp
     private void HandleIngredientPickUp()
     {
-        if (m_handler == null || !isCrafting) return;
+        if (m_handler == null || !isCrafting || IsInCraftingStep) return;
 
         if (m_handler.ClickTriggered && (held == null && heldRb == null)) TryPickUp();
         if (m_handler.ClickTriggered && (held != null && heldRb != null)) Drag();
