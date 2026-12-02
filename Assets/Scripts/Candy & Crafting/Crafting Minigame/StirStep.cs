@@ -30,6 +30,12 @@ public class StirStep : CraftingStep
     public float StirPercent => Mathf.Clamp01(degreesStirred / degreesToComplete) * 100f;
     public override bool CanConfirm => StirPercent >= percentRequiredToConfirm;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        if (spoon != null) spoon.gameObject.SetActive(false);
+    }
+
     protected override void OnBegin()
     {
         degreesStirred = 0f;
