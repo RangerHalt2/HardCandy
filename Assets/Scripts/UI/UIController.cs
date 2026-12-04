@@ -32,7 +32,7 @@ public class UIController : MonoBehaviour
 
     private void Start()
     {
-        player = FindFirstObjectByType<PlayerController>();
+        player = FindAnyObjectByType<PlayerController>();
         GoToPage(defaultPage);
     }
 
