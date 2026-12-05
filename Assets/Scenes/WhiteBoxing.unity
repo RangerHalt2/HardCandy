@@ -36974,6 +36974,11 @@ Transform:
   - {fileID: 469109303}
   m_Father: {fileID: 1510535232}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!223 &718411589 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 5509088991284596335, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+  m_PrefabInstance: {fileID: 1905448362}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &719962411
 GameObject:
   m_ObjectHideFlags: 0
@@ -37322,6 +37327,8 @@ GameObject:
   m_Component:
   - component: {fileID: 723725558}
   - component: {fileID: 723725557}
+  - component: {fileID: 723725560}
+  - component: {fileID: 723725559}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -37360,6 +37367,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &723725559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723725556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13675c9d67e37d441aaabc48acbab07f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WinLossManager
+  requirements:
+  - part: {fileID: 11400000, guid: bb36b1a0706540e48a0b777950576df1, type: 2}
+    day: 25
+  debtLimit: -50
+  gameCanvas: {fileID: 1553454356}
+  winCanvas: {fileID: 813465791}
+  lossCanvas: {fileID: 718411589}
+  lossReasonText: {fileID: 2141618981}
+--- !u!114 &723725560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723725556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 100911b895989724196a8b88c76ee022, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrisonOwnership
+  allParts:
+  - {fileID: 11400000, guid: bb36b1a0706540e48a0b777950576df1, type: 2}
+  ownedParts: []
+  allowBuyingOnCredit: 0
 --- !u!1 &725874986
 GameObject:
   m_ObjectHideFlags: 0
@@ -42883,6 +42926,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 812833904}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!223 &813465791 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 4351783905394598455, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+  m_PrefabInstance: {fileID: 1905448362}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &815781721
 GameObject:
   m_ObjectHideFlags: 0
@@ -77821,6 +77869,10 @@ PrefabInstance:
       propertyPath: m_margin.y
       value: -3.3693848
       objectReference: {fileID: 0}
+    - target: {fileID: 2619176480924196172, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
+      propertyPath: startingMoney
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 3537091626411635371, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -81506,6 +81558,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1551804780}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!223 &1553454356 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 4821038857941401125, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
+  m_PrefabInstance: {fileID: 1479181293}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1553685477
 GameObject:
   m_ObjectHideFlags: 0
@@ -96323,18 +96380,26 @@ PrefabInstance:
     - target: {fileID: 4375160359384136807, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 723725559}
     - target: {fileID: 4375160359384136807, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ExitGame
       objectReference: {fileID: 0}
+    - target: {fileID: 4375160359384136807, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WinLossManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5182111708865205940, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 723725559}
     - target: {fileID: 5182111708865205940, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ExitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5182111708865205940, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WinLossManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7373297756989296811, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_Name
@@ -107584,6 +107649,17 @@ Transform:
   - {fileID: 1500982464}
   m_Father: {fileID: 968023786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2141618981 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 297457353817088536, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+  m_PrefabInstance: {fileID: 1905448362}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2142981060
 GameObject:
   m_ObjectHideFlags: 0

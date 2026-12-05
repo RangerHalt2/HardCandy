@@ -12,6 +12,9 @@ public class PrisonOwnership : MonoBehaviour
     [Tooltip("Parts the player owns. Add some here to start the game owning them")]
     [SerializeField] private List<PrisonPart_ScriptableObjects> ownedParts = new List<PrisonPart_ScriptableObjects>();
 
+    [Tooltip("If on, parts can be bought without enough money, putting the player in debt (but never past the WinLossManager debt limit)")]
+    [SerializeField] private bool allowBuyingOnCredit = false;
+
     private void Awake()
     {
         Instance = this;
@@ -27,7 +30,12 @@ public class PrisonOwnership : MonoBehaviour
         if (part == null || Owns(part)) return false;
 
         PlayerMoney pm = FindAnyObjectByType<PlayerMoney>();
-        if (pm == null || pm.CurrentMoney < part.Cost)
+
+        //On credit: can go negative, but not far enough to hit the debt limit and lose instantly
+        int lowestAllowed = 0;
+        if (allowBuyingOnCredit && WinLossManager.Instance != null) lowestAllowed = WinLossManager.Instance.DebtLimit + 1;
+
+        if (pm == null || pm.CurrentMoney - part.Cost < lowestAllowed)
         {
             Debug.Log("PRISON OWNERSHIP - can't afford " + part.PartName);
             return false;

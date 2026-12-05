@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 //Win: own every part in the requirements list
@@ -23,6 +24,10 @@ public class WinLossManager : MonoBehaviour
     [SerializeField] private Canvas gameCanvas;
     [SerializeField] private Canvas winCanvas;
     [SerializeField] private Canvas lossCanvas;
+    [Tooltip("Optional. Gets set to the reason the player lost")]
+    [SerializeField] private TextMeshProUGUI lossReasonText;
+
+    public int DebtLimit => debtLimit;
 
     private PlayerMoney playerMoney;
     private bool gameOver = false;
@@ -35,6 +40,13 @@ public class WinLossManager : MonoBehaviour
     private void Start()
     {
         playerMoney = FindAnyObjectByType<PlayerMoney>();
+        if (playerMoney == null) Debug.LogWarning("WIN LOSS MANAGER - no PlayerMoney in scene, debt loss is off");
+        if (PrisonOwnership.Instance == null) Debug.LogError("WIN LOSS MANAGER - no PrisonOwnership in scene");
+
+        foreach (PartRequirement req in requirements)
+        {
+            if (req.part == null) Debug.LogWarning("WIN LOSS MANAGER - a requirement has no part assigned, it will be ignored");
+        }
 
         if (DayManager.Instance == null)
         {
@@ -53,22 +65,21 @@ public class WinLossManager : MonoBehaviour
     {
         if (!gameOver && playerMoney != null && playerMoney.CurrentMoney <= debtLimit)
         {
-            Debug.Log("WIN LOSS MANAGER - too far in debt");
-            EndGame(false);
+            Lose("You fell too deep into debt ($" + playerMoney.CurrentMoney + ").");
         }
     }
 
     //Runs when a new day starts, so "day" is the day that just began
     private void CheckDeadlines(int day)
     {
-        if (gameOver) return;
+        if (gameOver || PrisonOwnership.Instance == null) return;
 
         foreach (PartRequirement req in requirements)
         {
+            if (req.part == null) continue;
             if (day > req.day && !PrisonOwnership.Instance.Owns(req.part))
             {
-                Debug.Log("WIN LOSS MANAGER - missed deadline for " + req.part.PartName);
-                EndGame(false);
+                Lose("You didn't buy the " + req.part.PartName + " by day " + req.day + ".");
                 return;
             }
         }
@@ -76,13 +87,23 @@ public class WinLossManager : MonoBehaviour
 
     public void CheckWin()
     {
-        if (gameOver || requirements.Length == 0) return;
+        if (gameOver || PrisonOwnership.Instance == null) return;
 
+        bool anyRequirement = false;
         foreach (PartRequirement req in requirements)
         {
+            if (req.part == null) continue;
+            anyRequirement = true;
             if (!PrisonOwnership.Instance.Owns(req.part)) return;
         }
-        EndGame(true);
+        if (anyRequirement) EndGame(true);
+    }
+
+    private void Lose(string reason)
+    {
+        Debug.Log("WIN LOSS MANAGER - lost: " + reason);
+        if (lossReasonText != null) lossReasonText.text = reason;
+        EndGame(false);
     }
 
     private void EndGame(bool won)
@@ -105,5 +126,8 @@ public class WinLossManager : MonoBehaviour
     public void ExitGame()
     {
         Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;   // Quit does nothing in the editor
+#endif
     }
 }

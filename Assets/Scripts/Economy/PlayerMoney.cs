@@ -5,6 +5,9 @@ public class PlayerMoney : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI moneyText;
 
+    [Tooltip("Money the player starts the game with. Can be negative to start in debt")]
+    [SerializeField] private int startingMoney = 0;
+
     private int currentMoney = 0;
 
     // Public getter/setter, hidden in the inspector
@@ -16,6 +19,11 @@ public class PlayerMoney : MonoBehaviour
             currentMoney = value;
             UpdateUI();
         }
+    }
+
+    private void Awake()
+    {
+        currentMoney = startingMoney;
     }
 
     private void Start()
@@ -30,4 +38,11 @@ public class PlayerMoney : MonoBehaviour
             moneyText.text = "$" + currentMoney;
         }
     }
+
+    //Testing helpers: right-click the component header in Play Mode to use these
+    [ContextMenu("DEBUG/Add $100")]
+    private void DebugAdd100() { CurrentMoney += 100; }
+
+    [ContextMenu("DEBUG/Remove $100")]
+    private void DebugRemove100() { CurrentMoney -= 100; }
 }
