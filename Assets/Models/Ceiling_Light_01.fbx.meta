@@ -3,7 +3,12 @@ guid: 541f681107944e6479c0b709128495ca
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ceiling_Light_01
+    second: {fileID: 2100000, guid: 66194d61bf734368951b80b1241299f7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -44,8 +49,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0

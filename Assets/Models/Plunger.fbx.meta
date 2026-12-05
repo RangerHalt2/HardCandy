@@ -3,7 +3,12 @@ guid: 83fdafbc04984c2478bc3db64d450605
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plunger
+    second: {fileID: 2100000, guid: 1d72615882ee4a419dca539f35a961c4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -44,8 +49,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0

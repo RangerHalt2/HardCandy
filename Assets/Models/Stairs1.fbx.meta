@@ -3,7 +3,22 @@ guid: f858169de7eb211408795f14c77ff0d6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stair_Steps_01
+    second: {fileID: 2100000, guid: 248572921519497fa4cfcb6cdac59f5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stairs_Rail_01
+    second: {fileID: 2100000, guid: 57ba95e8186c49acaf191b641f64c905, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stairs_Stringer_01
+    second: {fileID: 2100000, guid: cac700f9b9e04219a11d501304ff790f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -44,8 +59,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0

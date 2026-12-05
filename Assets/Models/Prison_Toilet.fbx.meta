@@ -3,7 +3,12 @@ guid: 75ae8b2b49c45664283f15a396592d08
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Prison_Toilet_01
+    second: {fileID: 2100000, guid: f11b8a1040634d7782fd3ddaba81b9ac, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -44,8 +49,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
