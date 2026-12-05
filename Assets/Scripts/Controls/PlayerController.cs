@@ -24,7 +24,24 @@ public class PlayerController : MonoBehaviour
     private bool canInteract = true;
     private bool interactFail = false;
 
+    [Header("Crouch Settings")]
+    [SerializeField] private float crouchHeight = 1f;
+    [SerializeField] private float crouchSpeedMultiplier = 0.5f;
+    [SerializeField] private float crouchTransitionSpeed = 8f;
+
+    [Header("Rock Throw Settings")]
+    [SerializeField] private Rock rockPrefab;
+    [SerializeField] private float throwForce = 15f;
+    [SerializeField] private float throwCooldown = 1f;
+    private float nextThrowTime = 0f;
+
     [HideInInspector] public bool blockInputs = false;
+
+    public bool IsCrouching { get; private set; }
+
+    private float standHeight;
+    private float standCenterY;
+    private float standCameraY;
 
     private CharacterController characterController;
     private InputHandler inputHandler;
@@ -37,6 +54,9 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        standHeight = characterController.height;
+        standCenterY = characterController.center.y;
+        if (cameraTransform != null) standCameraY = cameraTransform.localPosition.y;
 
         // Lock and hide cursor for standard first-person gameplay
         Cursor.lockState = CursorLockMode.Locked;
@@ -53,19 +73,81 @@ public class PlayerController : MonoBehaviour
     {
         if (inputHandler == null) return;
 
+        HandleCrouch();
         HandleMovement();
         HandleRotation();
         if (inputHandler.InteractTriggered && !blockInputs)
         {
             Interact();
         }
+        if (inputHandler.ThrowPressedThisFrame && !blockInputs)
+        {
+            ThrowRock();
+        }
+    }
+
+    private void HandleCrouch()
+    {
+        bool wantsCrouch = inputHandler.CrouchHeld && !blockInputs;
+
+        //Only stand back up if nothing is above our head
+        if (!wantsCrouch && IsCrouching && !HasHeadroom()) wantsCrouch = true;
+        IsCrouching = wantsCrouch;
+
+        //Shrink the capsule from the top so the feet stay on the floor, and move the camera down with it
+        float targetHeight = IsCrouching ? crouchHeight : standHeight;
+        float height = Mathf.MoveTowards(characterController.height, targetHeight, crouchTransitionSpeed * Time.deltaTime);
+        float heightLost = standHeight - height;
+
+        characterController.height = height;
+        characterController.center = new Vector3(characterController.center.x, standCenterY - heightLost / 2f, characterController.center.z);
+
+        if (cameraTransform != null)
+        {
+            Vector3 camPos = cameraTransform.localPosition;
+            camPos.y = standCameraY - heightLost;
+            cameraTransform.localPosition = camPos;
+        }
+    }
+
+    private bool HasHeadroom()
+    {
+        float radius = characterController.radius * 0.9f;
+        Vector3 top = transform.position + characterController.center + Vector3.up * (characterController.height / 2f - radius);
+        float distance = standHeight - characterController.height;
+        return !Physics.SphereCast(top, radius, Vector3.up, out _, distance, ~0, QueryTriggerInteraction.Ignore);
+    }
+
+    //World positions guards raycast to: hips, chest and head. Worked out from the capsule so they move down when crouching and never go below the floor
+    public Vector3[] GetDetectionPoints()
+    {
+        float height = characterController.height;
+        Vector3 bottom = transform.position + characterController.center - Vector3.up * (height / 2f);
+        return new Vector3[]
+        {
+            bottom + Vector3.up * height * 0.3f,  // hips
+            bottom + Vector3.up * height * 0.6f,  // chest
+            bottom + Vector3.up * height * 0.9f,  // head
+        };
+    }
+
+    private void ThrowRock()
+    {
+        if (rockPrefab == null || Time.time < nextThrowTime) return;
+        nextThrowTime = Time.time + throwCooldown;
+
+        Transform cam = cameraTransform != null ? cameraTransform : Camera.main.transform;
+        Rock rock = Instantiate(rockPrefab, cam.position + cam.forward * 0.6f, Quaternion.identity);
+        rock.Throw(cam.forward * throwForce, characterController);
     }
 
     private void HandleMovement()
     {
         if (blockInputs) return;
         // 1. Calculate target speed based on sprint state
-        float speed = walkSpeed * (inputHandler.Is_Sprinting ? sprintMultiplier : 1f);
+        float speed = walkSpeed;
+        if (IsCrouching) speed *= crouchSpeedMultiplier;
+        else if (inputHandler.Is_Sprinting) speed *= sprintMultiplier;
 
         // 2. Map input to local horizontal movement and convert to world space
         Vector3 inputDirection = new Vector3(inputHandler.MoveInput.x, 0f, inputHandler.MoveInput.y);

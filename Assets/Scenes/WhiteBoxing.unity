@@ -74517,6 +74517,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   interactCooldown: 0.5
+  crouchHeight: 1
+  crouchSpeedMultiplier: 0.5
+  crouchTransitionSpeed: 8
+  rockPrefab: {fileID: 0}
+  throwForce: 15
+  throwCooldown: 1
   blockInputs: 0
 --- !u!114 &1400865033
 MonoBehaviour:
@@ -74542,6 +74548,8 @@ MonoBehaviour:
   scroll: Scroll
   interact: Interact
   escape: Exit
+  crouch: Crouch
+  throwRock: Attack
 --- !u!143 &1400865034
 CharacterController:
   m_ObjectHideFlags: 0
@@ -86488,6 +86496,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7183422325505634274, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
+      propertyPath: rockPrefab
+      value: 
+      objectReference: {fileID: 3879241968534347237, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
     - target: {fileID: 7800321505212634940, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_Name
       value: Player
@@ -109368,6 +109380,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
+--- !u!1001 &6760085047533556388
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.29692
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5666
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348890488884649921, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5030687840224379118, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_Name
+      value: Rock
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -109404,3 +109473,4 @@ SceneRoots:
   - {fileID: 2102281721}
   - {fileID: 2055132391}
   - {fileID: 1283778358}
+  - {fileID: 6760085047533556388}

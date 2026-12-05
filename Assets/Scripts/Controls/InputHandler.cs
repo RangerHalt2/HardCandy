@@ -19,6 +19,8 @@ public class InputHandler : MonoBehaviour
     [SerializeField] private string scroll = "Scroll";
     [SerializeField] private string interact = "Interact";
     [SerializeField] private string escape = "Exit";
+    [SerializeField] private string crouch = "Crouch";
+    [SerializeField] private string throwRock = "Attack";
 
 
     [Header("Input Actions")]
@@ -32,6 +34,8 @@ public class InputHandler : MonoBehaviour
     public InputAction scrollAction { get; private set; }
     public InputAction interactAction { get; private set; }
     public InputAction escapeAction { get; private set; }
+    public InputAction crouchAction { get; private set; }
+    public InputAction throwAction { get; private set; }
 
     /*
     [Header("Input Action References")]
@@ -50,6 +54,8 @@ public class InputHandler : MonoBehaviour
     public float ScrollValue { get; private set; }
     public bool InteractTriggered { get; private set; }
     public bool EscapeTriggered { get; private set; }
+    public bool CrouchHeld { get; private set; }
+    public bool ThrowPressedThisFrame => throwAction != null && throwAction.WasPressedThisFrame();
     public Vector2 PointerPosition => pointAction.ReadValue<Vector2>();
 
     public event Action<int> OnHotbarSelected;
@@ -89,6 +95,8 @@ public class InputHandler : MonoBehaviour
         scrollAction = map.FindAction(scroll);
         interactAction = map.FindAction(interact);
         escapeAction = map.FindAction(escape);
+        crouchAction = map.FindAction(crouch);
+        throwAction = map.FindAction(throwRock);
     }
 
     private void RegisterInputActions()
@@ -118,6 +126,9 @@ public class InputHandler : MonoBehaviour
 
         escapeAction.performed += context => EscapeTriggered = true;
         escapeAction.canceled += context => EscapeTriggered = false;
+
+        crouchAction.performed += context => CrouchHeld = true;
+        crouchAction.canceled += context => CrouchHeld = false;
     }
 
     #region Hotbar Event Handling
@@ -144,6 +155,8 @@ public class InputHandler : MonoBehaviour
         scrollAction.Enable();
         interactAction.Enable();
         escapeAction.Enable();
+        crouchAction.Enable();
+        throwAction.Enable();
     }
 
     private void OnDisable()
@@ -158,5 +171,7 @@ public class InputHandler : MonoBehaviour
         scrollAction.Disable();
         interactAction.Disable();
         escapeAction.Disable();
+        crouchAction.Disable();
+        throwAction.Disable();
     }
 }
