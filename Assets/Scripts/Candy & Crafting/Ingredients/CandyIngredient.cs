@@ -8,6 +8,9 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable
     //Ingredient spawners will override this field with their Scriptable Object of Ingredient and then the code will follow the start function updating the ingredient to be the new item
     public CandyItem_ScriptableObjects candyIngredient; 
 
+    [Tooltip("How much this ingredient costs to buy. Later used to work out the value of candy made from it")]
+    public float value = 10f;
+
     private MeshFilter m_filter;
 
     [SerializeField] private Sprite inventoryImg;
