@@ -155,4 +155,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Candy
   CandyName: 
   traits: []
+  isContraband: 1
   inventoryImg: {fileID: -5717400183398805370, guid: 141d593c89f1b5848ba4dba7b638c622, type: 3}

@@ -2,11 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class Candy : MonoBehaviour, IInteractable, IPickUp
+public class Candy : MonoBehaviour, IInteractable, IPickUp, IContraband
 {
 
     public string CandyName;
     public List<Traits_ScriptableObjects> traits;
+
+    [Tooltip("Set when crafted: true if any ingredient was contraband")]
+    public bool isContraband;
+    public bool IsContraband => isContraband;
 
     [SerializeField] private Sprite inventoryImg;
     public Sprite InventoryImg => inventoryImg;

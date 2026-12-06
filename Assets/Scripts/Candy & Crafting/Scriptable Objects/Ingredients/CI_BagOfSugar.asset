@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandyItem_ScriptableObjects
   IngredientName: Bag of Sugar
   Type: 1
+  BaseCandyName: 
   IngredientTraits:
   - {fileID: 11400000, guid: 3704fc041c6d04a40aa1c82f26120b6a, type: 2}
+  IsContraband: 1
   model: {fileID: 4197976426517617919, guid: 7db134a2cf8a5d4438b78208ced80b52, type: 3}

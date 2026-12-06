@@ -20,5 +20,8 @@ public class CandyItem_ScriptableObjects : ScriptableObject
 
     public Traits_ScriptableObjects[] IngredientTraits;
 
+    [Tooltip("Guards confiscate this ingredient in a shakedown. Candy made with it is contraband too.")]
+    public bool IsContraband;
+
     public Mesh model;
 }

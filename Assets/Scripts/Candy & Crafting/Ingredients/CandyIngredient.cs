@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody))]
-public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable
+public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable, IContraband
 {
     //Ingredient spawners will override this field with their Scriptable Object of Ingredient and then the code will follow the start function updating the ingredient to be the new item
     public CandyItem_ScriptableObjects candyIngredient; 
@@ -12,6 +12,8 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable
     public float value = 10f;
 
     private MeshFilter m_filter;
+
+    public bool IsContraband => candyIngredient != null && candyIngredient.IsContraband;
 
     [SerializeField] private Sprite inventoryImg;
     public Sprite InventoryImg => inventoryImg;

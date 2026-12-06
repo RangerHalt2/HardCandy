@@ -496,7 +496,7 @@ public class GuardAI : MonoBehaviour, IInteractable
         for (int i = 0; i < inv.Size; i++)
         {
             GameObject itemObj = inv.GetItem(i);
-            if (itemObj != null)
+            if (itemObj != null && Contraband.IsContraband(itemObj))
             {
                 // Clears inventory slot, updates UI slot sprite, and clears itemInHand if selected
                 inv.RemoveItemFromSlot(i);
