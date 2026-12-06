@@ -59,7 +59,7 @@ public class GuardManager : MonoBehaviour
         PrisonZone closest = null;
         float minDistance = float.MaxValue;
 
-        PrisonZone[] allZones = FindObjectsByType<PrisonZone>();
+        PrisonZone[] allZones = FindObjectsByType<PrisonZone>(FindObjectsSortMode.None);
 
         foreach (PrisonZone z in allZones)
         {
