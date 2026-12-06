@@ -19,6 +19,11 @@ public class SecurityLevel : ScriptableObject
     [SerializeField] private bool allowWarning= false;
     [SerializeField] private float warningDuration = 30f;
 
+    [Header("Stealth")]
+    [Tooltip("How fast guards grow suspicious when they see the player in this zone. Ignored in safe zones, where guards never grow suspicious")]
+    [Min(0f)]
+    [SerializeField] private float suspicionMultiplier = 1f;
+
     public string LevelName => levelName;
     public int SeverityTier => severityTier;
     public Color DebugZoneColor => debugZoneColor;
@@ -27,4 +32,5 @@ public class SecurityLevel : ScriptableObject
     public bool ImmediatePenalty => immediatePenalty;
     public bool AllowWarning => allowWarning;
     public float WarningDuration => warningDuration;
+    public float SuspicionMultiplier => isSafeZone ? 0f : suspicionMultiplier;
 }

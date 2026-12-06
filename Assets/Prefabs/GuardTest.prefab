@@ -126,6 +126,7 @@ GameObject:
   - component: {fileID: 8440644514389676624}
   - component: {fileID: 6000676836231340210}
   - component: {fileID: 5746528404515817430}
+  - component: {fileID: 3184572906635119482}
   m_Layer: 7
   m_Name: GuardTest
   m_TagString: Untagged
@@ -272,3 +273,15 @@ MonoBehaviour:
   initialZone: {fileID: 0}
   catchDistance: 1.8
   chaseOnInteract: 1
+--- !u!114 &3184572906635119482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801286897667315244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e3064024ba2a545ace54f20288f9fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardDetection

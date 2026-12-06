@@ -4,11 +4,7 @@ using UnityEngine.UI;
 
 //Goes on the guard. Fills a 0-100 suspicion meter while the guard can see the player and drains it when it can't.
 //Shows a "?" above the guard's head that fills up, then swaps to "!" when full.
-//
-//Hooking into the guard AI (Tyler's GuardAI, still WIP): wire these events up in the inspector
-//  On Spotted     -> GuardAI.StartChasing (dynamic Transform)
-//  On Heard Noise -> GuardAI.StartSearching (dynamic Vector3)
-//TODO: once the guard states are final, call the matching state when suspicion drains back to 0 (return to patrol)
+//GuardAI on the same object listens to the events itself, so they don't need wiring in the inspector.
 public class GuardDetection : MonoBehaviour
 {
     [Header("View Cone")]
@@ -28,7 +24,7 @@ public class GuardDetection : MonoBehaviour
     [Tooltip("Fill multiplier when the player is at the edge of the view distance")]
     [SerializeField] private float farMultiplier = 0.3f;
     [SerializeField] private float crouchMultiplier = 0.4f;
-    [Tooltip("TODO: set from the zone the player is in (restricted / prohibited). Keep at 1 for now")]
+    [Tooltip("Set every frame by GuardAI from the security level of the zone the player is in")]
     public float locationModifier = 1f;
 
     [Header("Icon Above Head")]
@@ -84,7 +80,6 @@ public class GuardDetection : MonoBehaviour
         else if (IsAlerted && Suspicion <= 0f)
         {
             IsAlerted = false;
-            //TODO (Tyler's GuardAI): lost the player completely, go back to patrolling
         }
 
         UpdateIcon();
@@ -93,6 +88,13 @@ public class GuardDetection : MonoBehaviour
     private void LateUpdate()
     {
         if (iconRoot != null && Camera.main != null) iconRoot.rotation = Camera.main.transform.rotation;
+    }
+
+    public void ClearAlert(float maxSuspicion = 100f)
+    {
+        IsAlerted = false;
+        Suspicion = Mathf.Clamp(Mathf.Min(Suspicion, maxSuspicion), 0f, 100f);
+        UpdateIcon();
     }
 
     //Called by thrown rocks

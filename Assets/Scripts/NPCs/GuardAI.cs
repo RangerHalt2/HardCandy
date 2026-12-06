@@ -39,8 +39,17 @@ public class GuardAI : MonoBehaviour, IInteractable
     [SerializeField] private float catchDistance = 1.8f;
     [SerializeField] private bool chaseOnInteract = false;
     [SerializeField] private float chaseStartGraceTime = 1.5f;
+    [Tooltip("Only used by guards without a GuardDetection: chase whenever the player is in this guard's zone and within Auto Detect Range")]
     [SerializeField] private bool autoChaseWhenPlayerInZone= true;
     [SerializeField] private float autoDetectRange = 12f;
+
+    [Header("Stealth (GuardDetection)")]
+    [Tooltip("Suspicion multiplier when the player isn't inside any PrisonZone, e.g. hallways")]
+    [Min(0f)]
+    [SerializeField] private float suspicionOutsideZones = 0f;
+    [Tooltip("Suspicion left on the meter when a chase ends because the guard lost sight of the player")]
+    [Range(0f, 100f)]
+    [SerializeField] private float suspicionAfterLosingSight = 50f;
 
     [Header("Detection & Penalties")]
     [SerializeField] private int contrabandPenalty = 10;
@@ -104,6 +113,7 @@ public class GuardAI : MonoBehaviour, IInteractable
 
     private NavMeshAgent agent;
     private PlayerController cachedPlayer;
+    private GuardDetection detection;
 
     public PrisonZone AssignedZone { get; private set; }
     public IReadOnlyList<Transform> Waypoints { get; private set; }
@@ -126,6 +136,13 @@ public class GuardAI : MonoBehaviour, IInteractable
     {
         agent = GetComponent<NavMeshAgent>();
         cachedPlayer = FindAnyObjectByType<PlayerController>();
+
+        detection = GetComponent<GuardDetection>();
+        if (detection != null)
+        {
+            detection.onSpotted.AddListener(HandleSpotted);
+            detection.onHeardNoise.AddListener(HandleHeardNoise);
+        }
 
         if (!isInitialized && initialZone != null)
         {
@@ -154,9 +171,20 @@ public class GuardAI : MonoBehaviour, IInteractable
         EnterPatrolState();
     }
 
+    private void OnDestroy()
+    {
+        if (detection != null)
+        {
+            detection.onSpotted.RemoveListener(HandleSpotted);
+            detection.onHeardNoise.RemoveListener(HandleHeardNoise);
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
+        UpdateSuspicionModifier();
+
         if (postCatchCooldown > 0f)
         {
             postCatchCooldown -= Time.deltaTime;
@@ -177,8 +205,41 @@ public class GuardAI : MonoBehaviour, IInteractable
         }
     }
 
+    private void UpdateSuspicionModifier()
+    {
+        if (detection == null) return;
+
+        PrisonZone playerZone = PrisonZone.CurrentPlayerZone;
+        detection.locationModifier = playerZone != null && playerZone.SecurityLevel != null
+            ? playerZone.SecurityLevel.SuspicionMultiplier
+            : suspicionOutsideZones;
+    }
+
+    private void HandleSpotted(Transform target)
+    {
+        if (postCatchCooldown > 0f)
+        {
+            detection.ClearAlert(0f);
+            return;
+        }
+
+        if (CurrentState == GuardState.Chasing) return;
+
+        Debug.Log($"[GuardAI] {name} spotted the player!");
+        StartChasing(target);
+    }
+
+    private void HandleHeardNoise(Vector3 position)
+    {
+        if (CurrentState == GuardState.Chasing) return;
+
+        Debug.Log($"[GuardAI] {name} heard a noise and is investigating.");
+        StartSearching(position);
+    }
+
     private void CheckZoneTresspass() 
     {
+        if (detection != null) return;
         if (!autoChaseWhenPlayerInZone || postCatchCooldown > 0f) return;
         if (AssignedZone == null || AssignedZone.SecurityLevel == null) return;
 
@@ -213,6 +274,7 @@ public class GuardAI : MonoBehaviour, IInteractable
         chaseTarget = null;
         agent.speed = walkSpeed;
         if (agent.isOnNavMesh) agent.isStopped = false;
+        if (detection != null) detection.ClearAlert();
 
         MoveToWaypoint();
     }
@@ -277,6 +339,7 @@ public class GuardAI : MonoBehaviour, IInteractable
         if (chaseTarget == null)
         {
             // lost the target, search around last position
+            if (detection != null) detection.ClearAlert(suspicionAfterLosingSight);
             StartSearching(lastKnownPosition);
             return;
         }
@@ -307,6 +370,7 @@ public class GuardAI : MonoBehaviour, IInteractable
             if (timeWithoutLineOfSight >= loseSightDuration)
             {
                 Debug.Log($"[GuardAI] {name} lost line of sight! Searching last known position.");
+                if (detection != null) detection.ClearAlert(suspicionAfterLosingSight);
                 StartSearching(lastKnownPosition);
                 return;
             }
@@ -320,6 +384,7 @@ public class GuardAI : MonoBehaviour, IInteractable
                 Debug.Log("[GuardAI] Guard caught the player!");
                 postCatchCooldown = 4f;
                 EnterPatrolState();
+                if (detection != null) detection.ClearAlert(0f);
                 Detected();
             }
         }
