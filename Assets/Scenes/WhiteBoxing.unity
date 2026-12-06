@@ -14,10 +14,10 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_Fog: 1
+  m_FogColor: {r: 0.30946854, g: 0.29872733, b: 0.46226418, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.013
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -21723,7 +21723,7 @@ Light:
     m_Strength: 1
     m_Bias: 0.05
     m_NormalBias: 0.4
-    m_NearPlane: 0.2
+    m_NearPlane: 10
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -21774,7 +21774,7 @@ Transform:
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -35403,8 +35403,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Day 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 640d6a01004bde448ae5837dfb8798ac, type: 2}
+  m_sharedMaterial: {fileID: 115532610584832041, guid: 640d6a01004bde448ae5837dfb8798ac, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -63542,7 +63542,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Close
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3cd0f907cdbb5484188c2c4c4d4a92e9, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -63609,7 +63609,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1212057134
@@ -66117,7 +66117,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1258271702
 RectTransform:
   m_ObjectHideFlags: 0
@@ -78217,8 +78217,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Black Market
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
+  m_sharedMaterial: {fileID: 1253202136408665888, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -78554,6 +78554,10 @@ PrefabInstance:
     - target: {fileID: 6285692125696730775, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 489.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6448418165678643718, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7936714814641659576, guid: a7c2ec4450891854cb79281a9590e7d8, type: 3}
       propertyPath: m_AnchorMax.y
@@ -88067,8 +88071,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
+  m_sharedMaterial: {fileID: 1253202136408665888, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -97168,6 +97172,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3685970599411101627, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
+    - target: {fileID: 3685970599411101627, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1253202136408665888, guid: dd7d0985d7b1aec46a13aacc6ca40819, type: 2}
+    - target: {fileID: 3685970599411101627, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4375160359384136807, guid: fbe5095b6808ccd40a6826f0898bd5bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -98207,6 +98223,10 @@ PrefabInstance:
     - target: {fileID: 1296568151635747268, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3335783924779694998, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5195497191579995879, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
       propertyPath: m_Pivot.x
