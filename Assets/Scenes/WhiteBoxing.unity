@@ -86446,7 +86446,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1313294687726627358, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313294687726627358, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_LocalScale.y
@@ -86454,7 +86454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313294687726627358, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313294687726627358, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -86498,6 +86498,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313294687726627358, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6150354635404146907, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7183422325505634274, guid: 6a0788ccc1661f54cb406bb799ac10d2, type: 3}
@@ -109451,6 +109455,10 @@ PrefabInstance:
     - target: {fileID: 5030687840224379118, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
       propertyPath: m_Name
       value: Rock
+      objectReference: {fileID: 0}
+    - target: {fileID: 5030687840224379118, guid: f30c00a43cdf64641901cf52c484ea0b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

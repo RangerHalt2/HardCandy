@@ -253,7 +253,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -283,6 +283,8 @@ MonoBehaviour:
   scroll: Scroll
   interact: Interact
   escape: Exit
+  crouch: Crouch
+  throwRock: Attack
 --- !u!114 &7183422325505634274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,6 +309,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   interactCooldown: 0.5
+  crouchHeight: 1
+  crouchSpeedMultiplier: 0.5
+  crouchTransitionSpeed: 8
+  rockPrefab: {fileID: 0}
+  throwForce: 15
+  throwCooldown: 1
   blockInputs: 0
 --- !u!114 &477782658060163201
 MonoBehaviour:
