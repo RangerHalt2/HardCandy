@@ -16,6 +16,7 @@ public class DayManager : MonoBehaviour
     public float Hour { get; private set; }                   // 0 - 24
 
     public event Action<int> OnNewDay;
+    public float HoursPerRealSecond => 24f / dayLengthSeconds;
 
     private void Awake()
     {

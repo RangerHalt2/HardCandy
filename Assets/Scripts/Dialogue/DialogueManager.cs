@@ -23,6 +23,7 @@ public class DialogueManager : MonoBehaviour
     private Dialogue currentDialogue;
     private int currentLineIndex = 0;
     private bool isTyping = false;
+    private string fallbackSpeakerName;
     private Coroutine typingCoroutine;
 
     private InputHandler input_manager;
@@ -76,8 +77,11 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    public void StartDialogue(Dialogue dialog)
+    public void StartDialogue(Dialogue dialog) => StartDialogue(dialog, null);
+
+    public void StartDialogue(Dialogue dialog, string speakerName)
     {
+        fallbackSpeakerName = speakerName;
         isActive = true;
         dialogue_canvas.gameObject.SetActive(true);
         dialogue_canvas.enabled = true;
@@ -103,7 +107,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         DialogueLine line = currentDialogue.lines[currentLineIndex];
-        name_text_box.text = line.speakerName;
+        name_text_box.text = string.IsNullOrEmpty(line.speakerName) ? fallbackSpeakerName : line.speakerName;
 
         if (typingCoroutine != null)
         {
@@ -223,6 +227,7 @@ public class DialogueManager : MonoBehaviour
     {
         Debug.Log("DIALOGUE MANAGER - ending the dialogue");
         bool shouldOutcome = currentDialogue.lines[currentLineIndex].outcome;
+        string outcomeKey = currentDialogue.lines[currentLineIndex].outcomeKey;
         dialogue_canvas.gameObject.SetActive(false);
         game_canvas.gameObject.SetActive(true);
         isActive = false;
@@ -234,19 +239,36 @@ public class DialogueManager : MonoBehaviour
         Cursor.visible = false;
 
         if(shouldOutcome)
-            HandleDialogueOutcome();
+            HandleDialogueOutcome(outcomeKey);
 
         return;
     }
 
-    public void HandleDialogueOutcome()
+    public void HandleDialogueOutcome() => HandleDialogueOutcome(null);
+
+    public void HandleDialogueOutcome(string outcomeKey)
     {
-        if(outcome == null)
+        IDialogueOutcome target = outcome;
+
+        if (!string.IsNullOrEmpty(outcomeKey) && outcome is Component owner)
         {
-            Debug.LogWarning("DIALOGUE MANAGER - the outcome is null; returning.");
+            target = null;
+            foreach (IKeyedDialogueOutcome keyed in owner.GetComponents<IKeyedDialogueOutcome>())
+            {
+                if (keyed.OutcomeKey == outcomeKey)
+                {
+                    target = keyed;
+                    break;
+                }
+            }
+        }
+
+        if(target == null)
+        {
+            Debug.LogWarning($"DIALOGUE MANAGER - no outcome found (key: '{outcomeKey}'); returning.");
             return;
         }
-        outcome.Execute();
+        target.Execute();
     }
 
     public Dialogue LoadDialogueFromJSON(TextAsset jsonFile)

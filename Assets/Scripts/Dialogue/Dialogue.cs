@@ -14,6 +14,7 @@ public class DialogueLine
     public string speakerID;
     public string sentence;
     public bool outcome;
+    public string outcomeKey;
 
     public string emotion;
     public AudioClip voiceClip; //here just in case we need later

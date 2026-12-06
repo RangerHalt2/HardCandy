@@ -1,9 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 //NPCs start as strangers. Once the player meets them they become a contact, and after that they'll buy candy from the player
 //Needs a trigger collider on the NPC so the player (tagged "Player") and candy can be detected
-public class CandyBuyerNPC : MonoBehaviour, IInteractable
+public class CandyBuyerNPC : MonoBehaviour, IInteractable, IDialogueSpeaker
 {
     [Header("NPC Info")]
     public string npcName = "Stranger";
@@ -14,8 +15,11 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable
     [Tooltip("Starts false, the NPC doesn't know the player yet")]
     public bool isContact = false;
 
+    public string SpeakerName => npcName;
+
     [Header("Taste")]
-    public NPCTaste_ScriptableObjects taste;
+    public List<Traits_ScriptableObjects> favoriteTraits = new List<Traits_ScriptableObjects>();
+    public List<Traits_ScriptableObjects> refusedTraits = new List<Traits_ScriptableObjects>();
 
     [Header("Prices")]
     [SerializeField] private int basePrice = 5;
@@ -33,11 +37,13 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable
     private SaleContainer saleContainer;
 
     private PlayerMoney playerMoney;
+    private InmateRoaming roaming;
 
     private void Start()
     {
         playerMoney = FindAnyObjectByType<PlayerMoney>();
         dialogueTriggerer = GetComponent<DialogueTrigger>();
+        roaming = GetComponent<InmateRoaming>();
 
         saleContainer = GetComponent<SaleContainer>();
         if (containerUI == null)
@@ -160,6 +166,8 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable
 
     private void TalkToNPC()
     {
+        if (roaming != null) roaming.HoldForPlayer();
+
         if (!isCandyBuyer) dialogueTriggerer.SetDialogueJSON(notBuyingCandyJSON);
         else if (!isContact) { dialogueTriggerer.SetDialogueJSON(isntContactJSON); dialogueOutcome = GetComponent<CreateContactOutcome>(); }
         else { dialogueTriggerer.SetDialogueJSON(buyingCandyJSON); dialogueOutcome = GetComponent<SellCandyOutcome>();  }
@@ -190,14 +198,12 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable
     public int GetOffer(Candy candy)
     {
         if (Refuses(candy)) return 0;
-        return IsFavorite(candy) ? basePrice + favoriteBonus : basePrice;
+        return basePrice + favoriteBonus * CountFavorites(candy);
     }
 
     public bool Refuses(Candy candy)
     {
-        if (taste == null || taste.RefusedTraits == null) return false;
-
-        foreach (Traits_ScriptableObjects trait in taste.RefusedTraits)
+        foreach (Traits_ScriptableObjects trait in refusedTraits)
         {
             if (candy.HasTrait(trait)) return true;
         }
@@ -206,7 +212,17 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable
 
     public bool IsFavorite(Candy candy)
     {
-        return taste != null && candy.HasTrait(taste.FavoriteTrait);
+        return CountFavorites(candy) > 0;
+    }
+
+    public int CountFavorites(Candy candy)
+    {
+        int count = 0;
+        foreach (Traits_ScriptableObjects trait in favoriteTraits)
+        {
+            if (candy.HasTrait(trait)) count++;
+        }
+        return count;
     }
 
     #endregion

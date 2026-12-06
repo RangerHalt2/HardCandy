@@ -17,7 +17,7 @@ public class DialogueTrigger : MonoBehaviour
         if(dialogueJSON != null)
             dialog = manager.LoadDialogueFromJSON(dialogueJSON);
         if (isDialogueOnStart)
-            manager.StartDialogue(dialog);
+            manager.StartDialogue(dialog, GetSpeakerName());
     }
 
     public void SetDialogueJSON(TextAsset JSON)
@@ -30,7 +30,13 @@ public class DialogueTrigger : MonoBehaviour
     {
         manager.isManuallyContinuing = isManuallyContinuing;
         manager.outcome = outcome;
-        manager.StartDialogue(dialog);
+        manager.StartDialogue(dialog, GetSpeakerName());
+    }
+
+    private string GetSpeakerName()
+    {
+        IDialogueSpeaker speaker = GetComponent<IDialogueSpeaker>();
+        return speaker != null ? speaker.SpeakerName : null;
     }
 
 }
