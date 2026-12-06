@@ -28,6 +28,10 @@ public class InmateRoaming : MonoBehaviour
     [Tooltip("Real seconds the player must be free of menus and dialogue before a held inmate walks off again.")]
     [SerializeField] private float holdReleaseDelay = 0.5f;
 
+    [Header("Animation")]
+    [SerializeField] private string walkingParameter = "isWalking";
+    [SerializeField] private float walkingSpeedThreshold = 0.1f;
+
     [Header("Debug")]
     [SerializeField] private bool logActivity;
 
@@ -42,6 +46,9 @@ public class InmateRoaming : MonoBehaviour
     private bool isHeld;
     private float playerFreeSince;
     private PlayerController player;
+    private Animator animator;
+    private int walkingHash;
+    private bool hasWalkingParameter;
 
     public Activity CurrentActivity { get; private set; } = Activity.Idle;
     public Zone TargetZone { get; private set; }
@@ -55,6 +62,9 @@ public class InmateRoaming : MonoBehaviour
     {
         inmate = GetComponent<Inmate>();
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        walkingHash = Animator.StringToHash(walkingParameter);
+        hasWalkingParameter = HasBoolParameter(animator, walkingHash);
     }
 
     private void Start()
@@ -104,12 +114,33 @@ public class InmateRoaming : MonoBehaviour
 
     private void Update()
     {
+        UpdateAnimation();
+
         if (schedule == null || DayManager.Instance == null) return;
         if (isHeld && !TryReleaseHold()) return;
         if (Time.time < nextThink) return;
 
         nextThink = Time.time + thinkInterval;
         Think();
+    }
+
+    private void UpdateAnimation()
+    {
+        if (!hasWalkingParameter) return;
+
+        bool isWalking = !isHeld && agent.velocity.sqrMagnitude > walkingSpeedThreshold * walkingSpeedThreshold;
+        animator.SetBool(walkingHash, isWalking);
+    }
+
+    private static bool HasBoolParameter(Animator target, int hash)
+    {
+        if (target == null || target.runtimeAnimatorController == null) return false;
+
+        foreach (AnimatorControllerParameter parameter in target.parameters)
+        {
+            if (parameter.nameHash == hash && parameter.type == AnimatorControllerParameterType.Bool) return true;
+        }
+        return false;
     }
 
     public void HoldForPlayer()
