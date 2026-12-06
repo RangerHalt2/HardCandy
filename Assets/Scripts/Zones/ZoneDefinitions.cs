@@ -4,7 +4,8 @@ public enum ZoneType
     DiningHall,
     Commons,
     Library,
-    Cell
+    Cell,
+    Showers
 }
 
 public enum ZoneAccess

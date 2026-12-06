@@ -183,10 +183,9 @@ public class MeetupPickerUI : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             float hour = Mathf.Repeat(first + i * stepHours, 24f);
-            float hoursAway = Mathf.Repeat(hour - now, 24f);
 
             hours.Add(hour);
-            labels.Add($"{FormatHour(hour)}  (in {FormatDuration(hoursAway)})");
+            labels.Add(FormatHour(hour));
         }
 
         timeDropdown.ClearOptions();
@@ -216,14 +215,5 @@ public class MeetupPickerUI : MonoBehaviour
     {
         int totalMinutes = Mathf.RoundToInt(hour * 60f) % (24 * 60);
         return $"{totalMinutes / 60:00}:{totalMinutes % 60:00}";
-    }
-
-    private static string FormatDuration(float hours)
-    {
-        int totalMinutes = Mathf.RoundToInt(hours * 60f);
-        int h = totalMinutes / 60;
-        int m = totalMinutes % 60;
-        if (h == 0) return $"{m}m";
-        return m == 0 ? $"{h}h" : $"{h}h {m}m";
     }
 }
