@@ -64,10 +64,7 @@ public class PrisonZone : MonoBehaviour
             if (roamWaypoints[i] != null)
             {
                 Gizmos.DrawSphere(roamWaypoints[i].position, 0.3f);
-                if (i < roamWaypoints.Count - 1 && roamWaypoints[i + 1] != null)
-                {
-                    Gizmos.DrawLine(roamWaypoints[i].position, roamWaypoints[i + 1].position);
-                }
+                Gizmos.DrawLine(transform.position, roamWaypoints[i].position);
             }
         }
     }

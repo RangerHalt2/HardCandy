@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
 public enum GuardState
 {
@@ -19,7 +20,11 @@ public class GuardAI : MonoBehaviour, IInteractable
 
     [Header("Patrol Settings")]
     [SerializeField] private float waypointTolerance = 1.0f;
-    [SerializeField] private float waypointWaitTime = 2.0f;
+    [Tooltip("Shortest wait at a waypoint before heading to the next one, in seconds")]
+    [FormerlySerializedAs("waypointWaitTime")]
+    [Min(0f)] [SerializeField] private float minWaypointWaitTime = 2.0f;
+    [Tooltip("Longest wait at a waypoint before heading to the next one, in seconds. Each wait is a random time between min and max")]
+    [Min(0f)] [SerializeField] private float maxWaypointWaitTime = 6.0f;
 
     [Header("Search Settings")]
     [SerializeField] private float searchDuration = 5.0f;
@@ -290,13 +295,22 @@ public class GuardAI : MonoBehaviour, IInteractable
     private IEnumerator WaitAtWaypointRoutine()
     {
         isWaiting = true;
-        yield return new WaitForSeconds(waypointWaitTime);
+        float waitTime = Random.Range(minWaypointWaitTime, Mathf.Max(minWaypointWaitTime, maxWaypointWaitTime));
+        yield return new WaitForSeconds(waitTime);
 
-        currentWaypointIndex = (currentWaypointIndex + 1) % Waypoints.Count;
+        currentWaypointIndex = PickNextWaypointIndex();
         MoveToWaypoint();
 
         isWaiting = false;
         waitCoroutine = null;
+    }
+
+    private int PickNextWaypointIndex()
+    {
+        if (Waypoints == null || Waypoints.Count <= 1) return 0;
+
+        int next = Random.Range(0, Waypoints.Count - 1);
+        return next >= currentWaypointIndex ? next + 1 : next;
     }
 
     private void MoveToWaypoint()
