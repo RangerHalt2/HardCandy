@@ -3,7 +3,42 @@ guid: d5b84435d43c09246974a85f2306e62e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 00448a49aa354761b64bc0917f02e457, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Belt_01
+    second: {fileID: 2100000, guid: 17453ec330c8449887fc952b0339db8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Body_01
+    second: {fileID: 2100000, guid: 8c243064792b4dd1a9b10194e520a6c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Cap_01
+    second: {fileID: 2100000, guid: d80a1f1681434953bd1e13395ae83060, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Pants_01
+    second: {fileID: 2100000, guid: 00448a49aa354761b64bc0917f02e457, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Shirt_01
+    second: {fileID: 2100000, guid: f44316e9f9c346ec97f14ab2879890ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Guard_Tie_01
+    second: {fileID: 2100000, guid: 3d478831305b41a583954de725441aa9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -44,8 +79,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
