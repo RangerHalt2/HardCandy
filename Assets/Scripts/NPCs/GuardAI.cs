@@ -56,6 +56,10 @@ public class GuardAI : MonoBehaviour, IInteractable
     [Range(0f, 100f)]
     [SerializeField] private float suspicionAfterLosingSight = 50f;
 
+    [Header("Animation")]
+    [SerializeField] private string walkingParameter = "isWalking";
+    [SerializeField] private float walkingSpeedThreshold = 0.1f;
+
     [Header("Detection & Penalties")]
     [SerializeField] private int contrabandPenalty = 10;
     [SerializeField] private int trespassPenalty = 20;
@@ -116,6 +120,9 @@ public class GuardAI : MonoBehaviour, IInteractable
     private NavMeshAgent agent;
     private PlayerController cachedPlayer;
     private GuardDetection detection;
+    private Animator animator;
+    private int walkingHash;
+    private bool hasWalkingParameter;
 
     public PrisonZone AssignedZone { get; private set; }
     public IReadOnlyList<Transform> Waypoints { get; private set; }
@@ -138,6 +145,10 @@ public class GuardAI : MonoBehaviour, IInteractable
     {
         agent = GetComponent<NavMeshAgent>();
         cachedPlayer = FindAnyObjectByType<PlayerController>();
+
+        animator = GetComponentInChildren<Animator>();
+        walkingHash = Animator.StringToHash(walkingParameter);
+        hasWalkingParameter = HasBoolParameter(animator, walkingHash);
 
         detection = GetComponent<GuardDetection>();
         if (detection != null)
@@ -186,6 +197,7 @@ public class GuardAI : MonoBehaviour, IInteractable
     void Update()
     {
         UpdateSuspicionModifier();
+        UpdateAnimation();
 
         if (postCatchCooldown > 0f)
         {
@@ -205,6 +217,26 @@ public class GuardAI : MonoBehaviour, IInteractable
                 CheckZoneTresspass();
                 break;
         }
+    }
+
+    private void UpdateAnimation()
+    {
+        if (!hasWalkingParameter) return;
+
+        bool isWalking = agent.isOnNavMesh && !agent.isStopped
+            && agent.velocity.sqrMagnitude > walkingSpeedThreshold * walkingSpeedThreshold;
+        animator.SetBool(walkingHash, isWalking);
+    }
+
+    private static bool HasBoolParameter(Animator target, int hash)
+    {
+        if (target == null || target.runtimeAnimatorController == null) return false;
+
+        foreach (AnimatorControllerParameter parameter in target.parameters)
+        {
+            if (parameter.nameHash == hash && parameter.type == AnimatorControllerParameterType.Bool) return true;
+        }
+        return false;
     }
 
     private void UpdateSuspicionModifier()
