@@ -102,7 +102,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ICandyIngredient
   candyIngredient: {fileID: 11400000, guid: 569ad4aa17a1d324d94d72e35dca2dd6, type: 2}
   value: 10
-  inventoryImg: {fileID: 404897218503048064, guid: 846440db2f2ddf7459699e864e364a7e, type: 3}
+  inventoryImg: {fileID: 21300000, guid: 05a756aa3ce6e974291ec74d28ddf8fa, type: 3}
 --- !u!54 &1429423848167590318
 Rigidbody:
   m_ObjectHideFlags: 0

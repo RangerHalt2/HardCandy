@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2724000308498971482}
   - component: {fileID: 2642557173484534151}
   m_Layer: 7
-  m_Name: RockCandy
+  m_Name: RockCandy_Throwable
   m_TagString: Candy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

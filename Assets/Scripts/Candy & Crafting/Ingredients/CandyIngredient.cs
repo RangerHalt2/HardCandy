@@ -12,6 +12,7 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable, IContraban
     public float value = 10f;
 
     private MeshFilter m_filter;
+    private GameObject attachedModel;
 
     public bool IsContraband => candyIngredient != null && candyIngredient.IsContraband;
 
@@ -40,8 +41,21 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable, IContraban
 
     private void Start()
     {
+        ApplyModel();
+    }
+
+    public void ApplyModel()
+    {
+        if (candyIngredient == null) return;
+
+        if (candyIngredient.ModelPrefab != null)
+        {
+            AttachModel(candyIngredient.ModelPrefab);
+            return;
+        }
+
         m_filter = GetComponent<MeshFilter>();
-        if (m_filter != null && candyIngredient != null && candyIngredient.model)
+        if (m_filter != null && candyIngredient.model != null)
         {
             m_filter.mesh = candyIngredient.model;
 
@@ -51,9 +65,76 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable, IContraban
                 collider.center = m_filter.mesh.bounds.center;
                 collider.size = m_filter.mesh.bounds.size;
             }
+        }
+    }
 
+    private void AttachModel(GameObject modelPrefab)
+    {
+        if (attachedModel != null) Destroy(attachedModel);
+
+        attachedModel = Instantiate(modelPrefab, transform);
+        attachedModel.name = modelPrefab.name;
+
+        Transform model = attachedModel.transform;
+        model.localPosition = candyIngredient.ModelOffset;
+        model.localRotation = Quaternion.Euler(candyIngredient.ModelRotation);
+        model.localScale = modelPrefab.transform.localScale * candyIngredient.ModelScale;
+
+        foreach (Collider modelCollider in attachedModel.GetComponentsInChildren<Collider>(true)) Destroy(modelCollider);
+        foreach (Rigidbody modelBody in attachedModel.GetComponentsInChildren<Rigidbody>(true)) Destroy(modelBody);
+        foreach (Transform child in attachedModel.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = gameObject.layer;
+
+        MeshRenderer placeholder = GetComponent<MeshRenderer>();
+        if (placeholder != null) placeholder.enabled = false;
+
+        FitColliderToModel();
+    }
+
+    private void FitColliderToModel()
+    {
+        BoxCollider collider = GetComponent<BoxCollider>();
+        if (collider == null || attachedModel == null) return;
+
+        bool hasBounds = false;
+        Bounds localBounds = new Bounds();
+
+        foreach (Renderer modelRenderer in attachedModel.GetComponentsInChildren<Renderer>(true))
+        {
+            Mesh mesh = null;
+            if (modelRenderer is SkinnedMeshRenderer skinned) mesh = skinned.sharedMesh;
+            else
+            {
+                MeshFilter filter = modelRenderer.GetComponent<MeshFilter>();
+                if (filter != null) mesh = filter.sharedMesh;
+            }
+            if (mesh == null) continue;
+
+            Matrix4x4 toIngredient = transform.worldToLocalMatrix * modelRenderer.transform.localToWorldMatrix;
+            Bounds meshBounds = mesh.bounds;
+            Vector3 min = meshBounds.min;
+            Vector3 max = meshBounds.max;
+
+            for (int corner = 0; corner < 8; corner++)
+            {
+                Vector3 point = new Vector3(
+                    (corner & 1) == 0 ? min.x : max.x,
+                    (corner & 2) == 0 ? min.y : max.y,
+                    (corner & 4) == 0 ? min.z : max.z);
+                Vector3 local = toIngredient.MultiplyPoint3x4(point);
+
+                if (!hasBounds)
+                {
+                    localBounds = new Bounds(local, Vector3.zero);
+                    hasBounds = true;
+                }
+                else localBounds.Encapsulate(local);
+            }
         }
 
+        if (!hasBounds) return;
+
+        collider.center = localBounds.center;
+        collider.size = localBounds.size;
     }
 
     private void OnTriggerEnter(Collider other)

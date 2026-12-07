@@ -23,5 +23,16 @@ public class CandyItem_ScriptableObjects : ScriptableObject
     [Tooltip("Guards confiscate this ingredient in a shakedown. Candy made with it is contraband too.")]
     public bool IsContraband;
 
+    [Header("Model")]
+    [Tooltip("The ingredient's model (drag in the FBX or a prefab). It's added as a child of the ingredient and replaces the placeholder mesh.")]
+    public GameObject ModelPrefab;
+    [Tooltip("Position of the model relative to the ingredient")]
+    public Vector3 ModelOffset;
+    [Tooltip("Rotation of the model relative to the ingredient, in degrees")]
+    public Vector3 ModelRotation;
+    [Tooltip("Multiplies the model's own size")]
+    [Min(0.001f)] public float ModelScale = 1f;
+
+    [Tooltip("Old method: replaces the ingredient's own mesh. Only used when Model Prefab is empty.")]
     public Mesh model;
 }
