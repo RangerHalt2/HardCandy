@@ -70,18 +70,18 @@ public class ContainerUIController : MonoBehaviour
         sellContainer = container as ISellContainer;
         saleContainer = container as SaleContainer;
 
-        BuildGrid(playerInventoryParent, playerInventory, playerSlots);
-        BuildGrid(containerInventoryParent, container, containerSlots);
+        BuildGrid(playerInventoryParent, playerInventory, playerSlots, container);
+        BuildGrid(containerInventoryParent, container, containerSlots, playerInventory);
     }
 
-    private void BuildGrid(RectTransform panel, IItemContainer container, List<InventorySlotUI> list)
+    private void BuildGrid(RectTransform panel, IItemContainer container, List<InventorySlotUI> list, IItemContainer quickTransferTarget)
     {
         RectTransform gridParent = panel.Find("Grid").GetComponent<RectTransform>();
 
         for (int i = 0; i < container.Size; i++)
         {
             InventorySlotUI slot = Instantiate(slotPrefab, gridParent);
-            slot.Init(container, i);   // subscribes to SlotChanged and draws the current icon
+            slot.Init(container, i, quickTransferTarget);   // subscribes to SlotChanged and draws the current icon
             list.Add(slot);
         }
 

@@ -16,4 +16,22 @@ public static class InventoryTransfer
         to.Container.SetItem(to.Index, a);
         return true;
     }
+
+    public static bool MoveToFirstFreeSlot(IItemContainer from, int fromIndex, IItemContainer to)
+    {
+        if (from == null || to == null) return false;
+
+        GameObject item = from.GetItem(fromIndex);
+        if (item == null || !to.CanAccept(item)) return false;
+
+        for (int i = 0; i < to.Size; i++)
+        {
+            if (to.GetItem(i) != null) continue;
+
+            from.SetItem(fromIndex, null);
+            to.SetItem(i, item);
+            return true;
+        }
+        return false;
+    }
 }

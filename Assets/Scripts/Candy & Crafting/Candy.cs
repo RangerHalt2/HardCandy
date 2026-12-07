@@ -12,6 +12,9 @@ public class Candy : MonoBehaviour, IInteractable, IPickUp, IContraband
     public bool isContraband;
     public bool IsContraband => isContraband;
 
+    [Tooltip("Untick for candy no NPC will buy, e.g. throwable solid rock candy")]
+    public bool canBeSold = true;
+
     [SerializeField] private Sprite inventoryImg;
     public Sprite InventoryImg => inventoryImg;
 

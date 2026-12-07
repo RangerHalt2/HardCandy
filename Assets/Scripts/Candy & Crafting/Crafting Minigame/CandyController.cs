@@ -230,9 +230,16 @@ public class CandyController : MonoBehaviour, IInteractable
 
     private bool CanCraft()
     {
-        return isCrafting
-            && HasIngredientOfType(IngredientType.Base)
+        if (!isCrafting) return false;
+        if (MatchesRecipe()) return true;
+
+        return HasIngredientOfType(IngredientType.Base)
             && HasIngredientOfType(IngredientType.Enhancer);
+    }
+
+    private bool MatchesRecipe()
+    {
+        return recipeBook != null && recipeBook.TryFindRecipe(GetPotIngredients(), out _);
     }
 
     private bool HasIngredientOfType(IngredientType type)

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandyRecipeBook_ScriptableObjects
   Recipes:
   - {fileID: 11400000, guid: b947d72a0900427478a6e16adddeeb64, type: 2}
+  - {fileID: 11400000, guid: c7a1b5838b599fe46b468a183d3a68ad, type: 2}

@@ -4,17 +4,19 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class InventorySlotUI : MonoBehaviour,
-    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler
 {
     [SerializeField] private Image icon;
 
     public IItemContainer Container { get; private set; }
     public int Index { get; private set; }
+    public IItemContainer QuickTransferTarget { get; private set; }
 
-    public void Init(IItemContainer container, int index)
+    public void Init(IItemContainer container, int index, IItemContainer quickTransferTarget = null)
     {
         Container = container;
         Index = index;
+        QuickTransferTarget = quickTransferTarget;
         Container.SlotChanged += OnSlotChanged;
         Refresh();
     }
@@ -35,6 +37,14 @@ public class InventorySlotUI : MonoBehaviour,
         Debug.Log($"[{name}] Refresh idx {Index}: item={(item ? item.name : "null")}, sprite={(icon.sprite ? icon.sprite.name : "null")}");
         icon.enabled = icon.sprite != null;
         icon.color = Color.white;
+    }
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.button != PointerEventData.InputButton.Left || e.clickCount != 2) return;
+        if (QuickTransferTarget == null || !icon.enabled) return;
+
+        InventoryTransfer.MoveToFirstFreeSlot(Container, Index, QuickTransferTarget);
     }
 
     public void OnBeginDrag(PointerEventData e)
@@ -59,12 +69,6 @@ public class InventorySlotUI : MonoBehaviour,
         if (e.pointerDrag == null) return;
         var from = e.pointerDrag.GetComponent<InventorySlotUI>();
         if (from == null || from == this) return;
-        if (!InventoryTransfer.Move(from, this)) return;
-        
-        if(from.Container is PlayerInventory pi)
-        {
-            pi.RemoveItemFromSlot(from.Index);
-        }
-
+        InventoryTransfer.Move(from, this);
     }
 }

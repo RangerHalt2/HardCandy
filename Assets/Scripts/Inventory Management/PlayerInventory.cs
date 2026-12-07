@@ -56,8 +56,11 @@ public class PlayerInventory : MonoBehaviour, IItemContainer
                 return;
             }
 
-            UIInventoryController.SelectSlot(i);
             UIInventoryController.SetSlotSprite(i, pickedItem.InventoryImg);
+        }
+        else
+        {
+            UIInventoryController.RemoveSlotItem(i);
         }
 
         SlotChanged?.Invoke(i);

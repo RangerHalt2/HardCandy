@@ -30,10 +30,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float crouchTransitionSpeed = 8f;
 
     [Header("Rock Throw Settings")]
+    [Tooltip("Thrown when the held Throwable item has no projectile of its own")]
     [SerializeField] private Rock rockPrefab;
     [SerializeField] private float throwForce = 15f;
     [SerializeField] private float throwCooldown = 1f;
     private float nextThrowTime = 0f;
+    private PlayerInventory inventory;
 
     [HideInInspector] public bool blockInputs = false;
 
@@ -82,7 +84,7 @@ public class PlayerController : MonoBehaviour
         }
         if (inputHandler.ThrowPressedThisFrame && !blockInputs)
         {
-            ThrowRock();
+            ThrowHeldItem();
         }
     }
 
@@ -131,14 +133,35 @@ public class PlayerController : MonoBehaviour
         };
     }
 
-    private void ThrowRock()
+    private void ThrowHeldItem()
     {
-        if (rockPrefab == null || Time.time < nextThrowTime) return;
+        if (Time.time < nextThrowTime) return;
+
+        if (inventory == null) inventory = GetComponent<PlayerInventory>();
+        if (inventory == null) inventory = FindAnyObjectByType<PlayerInventory>();
+        if (inventory == null) return;
+
+        int slot = inventory.selectedInventorySlot;
+        GameObject heldItem = inventory.GetItem(slot);
+        if (heldItem == null) return;
+
+        Throwable throwable = heldItem.GetComponent<Throwable>();
+        if (throwable == null) return;
+
+        Rock projectile = throwable.ProjectilePrefab != null ? throwable.ProjectilePrefab : rockPrefab;
+        if (projectile == null) return;
+
         nextThrowTime = Time.time + throwCooldown;
 
         Transform cam = cameraTransform != null ? cameraTransform : Camera.main.transform;
-        Rock rock = Instantiate(rockPrefab, cam.position + cam.forward * 0.6f, Quaternion.identity);
+        Rock rock = Instantiate(projectile, cam.position + cam.forward * 0.6f, Quaternion.identity);
         rock.Throw(cam.forward * throwForce, characterController);
+
+        if (throwable.ConsumeOnThrow)
+        {
+            inventory.RemoveItemFromSlot(slot);
+            Destroy(heldItem);
+        }
     }
 
     private void HandleMovement()

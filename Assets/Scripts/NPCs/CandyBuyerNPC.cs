@@ -203,6 +203,8 @@ public class CandyBuyerNPC : MonoBehaviour, IInteractable, IDialogueSpeaker
 
     public bool Refuses(Candy candy)
     {
+        if (!candy.canBeSold) return true;
+
         foreach (Traits_ScriptableObjects trait in refusedTraits)
         {
             if (candy.HasTrait(trait)) return true;

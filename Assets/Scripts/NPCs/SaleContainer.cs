@@ -23,8 +23,12 @@ public class SaleContainer : MonoBehaviour, IItemContainer, ISellContainer
 
     public GameObject GetItem(int i) => items[i];
 
-    public bool CanAccept(GameObject item) =>
-        item != null && item.GetComponent<Candy>() != null;      // only candy goes on the counter
+    public bool CanAccept(GameObject item)
+    {
+        if (item == null) return false;
+        Candy candy = item.GetComponent<Candy>();
+        return candy != null && candy.canBeSold;
+    }
 
     public void SetItem(int i, GameObject item)
     {

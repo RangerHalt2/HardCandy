@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TraitLibrary_ScriptableObjects
   traits:
   - {fileID: 11400000, guid: cafa91f80272ba242a9b680ca34ad54d, type: 2}
+  - {fileID: 11400000, guid: df4bd0540017f404c9faad0f5f2d3443, type: 2}
   - {fileID: 11400000, guid: a4acf905dff39274ca5c090464e9e094, type: 2}
   - {fileID: 11400000, guid: 3704fc041c6d04a40aa1c82f26120b6a, type: 2}
