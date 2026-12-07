@@ -5,7 +5,8 @@ public enum ZoneType
     Commons,
     Library,
     Cell,
-    Showers
+    Showers,
+    HospitalWard
 }
 
 public enum ZoneAccess

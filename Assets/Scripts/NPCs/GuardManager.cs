@@ -76,9 +76,22 @@ public class GuardManager : MonoBehaviour
         return closest;
     }
 
-    // Update is called once per frame
-    void Update()
+    public bool TeleportPlayerToClosestSafeZone(PlayerController player)
     {
-        
+        if (player == null) return false;
+
+        PrisonZone safeZone = GetClosestSafeZone(player.transform.position);
+        if (safeZone == null)
+        {
+            Debug.LogWarning("[GuardManager] No PrisonZone with IsSafeZone = true found in scene!");
+            return false;
+        }
+
+        Transform dest = safeZone.GetSpawnPoint(0);
+        CharacterController cc = player.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        player.transform.position = dest.position;
+        if (cc != null) cc.enabled = true;
+        return true;
     }
 }

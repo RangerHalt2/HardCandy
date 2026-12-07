@@ -16,6 +16,7 @@ MonoBehaviour:
   severityTier: 1
   debugZoneColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   isSafeZone: 0
-  immediatePenalty: 1
-  allowWarning: 0
+  immediatePenalty: 0
+  allowWarning: 1
   warningDuration: 30
+  suspicionMultiplier: 1

@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 82b70154521879141b23e6deefffb21f, type: 3}
-  m_Name: Safe
+  m_Name: Prohibited
   m_EditorClassIdentifier: Assembly-CSharp::SecurityLevel
-  levelName: Restricted
-  severityTier: 1
-  debugZoneColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  isSafeZone: 1
-  immediatePenalty: 0
+  levelName: Prohibited
+  severityTier: 2
+  debugZoneColor: {r: 1, g: 0.15, b: 0.15, a: 1}
+  isSafeZone: 0
+  immediatePenalty: 1
   allowWarning: 0
   warningDuration: 30
+  suspicionMultiplier: 2.5

@@ -61,7 +61,8 @@ public class InmateSchedule_ScriptableObjects : ScriptableObject
         new ZoneWeight(ZoneType.Commons, 60f),
         new ZoneWeight(ZoneType.Library, 30f),
         new ZoneWeight(ZoneType.DiningHall, 10f),
-        new ZoneWeight(ZoneType.Showers, 10f)
+        new ZoneWeight(ZoneType.Showers, 10f),
+        new ZoneWeight(ZoneType.HospitalWard, 5f)
     };
 
     private static InmateSchedule_ScriptableObjects defaultSchedule;

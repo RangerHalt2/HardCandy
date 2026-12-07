@@ -208,7 +208,14 @@ public class MeetupPickerUI : MonoBehaviour
 
     private static string PrettyName(ZoneType type)
     {
-        return type == ZoneType.DiningHall ? "Dining Hall" : type.ToString();
+        string raw = type.ToString();
+        System.Text.StringBuilder pretty = new System.Text.StringBuilder(raw.Length + 4);
+        for (int i = 0; i < raw.Length; i++)
+        {
+            if (i > 0 && char.IsUpper(raw[i])) pretty.Append(' ');
+            pretty.Append(raw[i]);
+        }
+        return pretty.ToString();
     }
 
     private static string FormatHour(float hour)

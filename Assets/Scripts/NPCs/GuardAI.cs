@@ -55,9 +55,6 @@ public class GuardAI : MonoBehaviour, IInteractable
     [SerializeField] private int contrabandPenalty = 10;
     [SerializeField] private int trespassPenalty = 20;
 
-    private static Coroutine activeRestrictedWarningCoroutine;
-    private static bool isRestrictedWarningActive = false;
-
     public bool canInteract { get; set; } = true;
     public string[] denyText { get; set; } = new string[] { "Move along." };
 
@@ -508,49 +505,22 @@ public class GuardAI : MonoBehaviour, IInteractable
             return;
         }
 
-        // restricted zone
+        // restricted zone: first catch is a warning, getting caught again while warned is punished straight away
         if (security != null && security.AllowWarning && !security.IsSafeZone)
         {
-            if (!isRestrictedWarningActive)
+            TrespassWarning warning = TrespassWarning.Instance;
+            if (warning.IsActive)
             {
-                activeRestrictedWarningCoroutine = StartCoroutine(RestrictedZoneCountdownRoutine(
-                    playerController,
-                    playerMoney,
-                    security.WarningDuration
-                ));
+                ApplyPenalty(playerMoney, trespassPenalty);
+                TeleportPlayerToClosestSafeZone(playerController);
+            }
+            else
+            {
+                warning.Begin(security.WarningDuration, trespassPenalty);
             }
         }
     }
 
-
-    private IEnumerator RestrictedZoneCountdownRoutine(PlayerController player, PlayerMoney money, float duration)
-    {
-        isRestrictedWarningActive = true;
-        float timer = duration;
-
-        while (timer > 0f)
-        {
-            yield return new WaitForSeconds(1f);
-            timer -= 1f;
-
-            // Cancel warning if the player returns to an Unrestricted (Safe) zone in time
-            if (PrisonZone.CurrentPlayerZone != null &&
-                PrisonZone.CurrentPlayerZone.SecurityLevel != null &&
-                PrisonZone.CurrentPlayerZone.SecurityLevel.IsSafeZone)
-            {
-                isRestrictedWarningActive = false;
-                activeRestrictedWarningCoroutine = null;
-                yield break;
-            }
-        }
-
-        // Timer expired while still outside an Unrestricted zone -> Escalate
-        isRestrictedWarningActive = false;
-        activeRestrictedWarningCoroutine = null;
-
-        ApplyPenalty(money, trespassPenalty);
-        TeleportPlayerToClosestSafeZone(player);
-    }
 
     private bool PerformShakedown(PlayerInventory inv, PlayerMoney money)
     {
@@ -591,29 +561,14 @@ public class GuardAI : MonoBehaviour, IInteractable
     {
         if (player == null) return;
 
-        if (activeRestrictedWarningCoroutine != null)
-        {
-            StopCoroutine(activeRestrictedWarningCoroutine);
-            activeRestrictedWarningCoroutine = null;
-            isRestrictedWarningActive = false;
-        }
+        TrespassWarning.CancelIfActive();
 
-        PrisonZone safeZone = GuardManager.Instance != null
-            ? GuardManager.Instance.GetClosestSafeZone(player.transform.position)
-            : null;
-
-        if (safeZone != null)
+        if (GuardManager.Instance == null)
         {
-            Transform dest = safeZone.GetSpawnPoint(0);
-            CharacterController cc = player.GetComponent<CharacterController>();
-            if (cc != null) cc.enabled = false;
-            player.transform.position = dest.position;
-            if (cc != null) cc.enabled = true;
+            Debug.LogWarning("[GuardAI] No GuardManager in the scene; can't teleport the player.");
+            return;
         }
-        else
-        {
-            Debug.LogWarning("[GuardAI] No PrisonZone with IsSafeZone = true found in scene!");
-        }
+        GuardManager.Instance.TeleportPlayerToClosestSafeZone(player);
     }
 
 }
