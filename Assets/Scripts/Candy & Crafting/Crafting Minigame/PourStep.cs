@@ -33,6 +33,8 @@ public class PourStep : CraftingStep
 
     public float FillPercent { get; private set; }
     public bool Spilled => FillPercent > maxPercentToConfirm;
+    //True while the vessel is tipped far enough to pour, e.g. for CraftingAudio
+    public bool IsPouring => IsRunning && tilt > pourThreshold;
     public override bool CanConfirm => FillPercent >= minPercentToConfirm && !Spilled;
 
     protected override void Awake()

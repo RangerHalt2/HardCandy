@@ -28,6 +28,8 @@ public class StirStep : CraftingStep
     private bool hasLastAngle;
 
     public float StirPercent => Mathf.Clamp01(degreesStirred / degreesToComplete) * 100f;
+    //True while the player is actively moving the spoon round, e.g. for CraftingAudio
+    public bool IsStirring { get; private set; }
     public override bool CanConfirm => StirPercent >= percentRequiredToConfirm;
 
     protected override void Awake()
@@ -55,6 +57,7 @@ public class StirStep : CraftingStep
 
     protected override void OnEnd()
     {
+        IsStirring = false;
         if (spoon != null) spoon.gameObject.SetActive(false);
         if (stirUI != null) stirUI.SetActive(false);
     }
@@ -95,13 +98,16 @@ public class StirStep : CraftingStep
         if (!stirring)
         {
             hasLastAngle = false;
+            IsStirring = false;
             return;
         }
 
         float angle = Vector3.SignedAngle(potCenter.forward, offset, potCenter.up);
+        IsStirring = false;
         if (hasLastAngle)
         {
             float delta = Mathf.Abs(Mathf.DeltaAngle(lastAngle, angle));
+            IsStirring = delta > 0.01f;
             degreesStirred += Mathf.Min(delta, maxDegreesPerSecond * Time.deltaTime);
             degreesStirred = Mathf.Min(degreesStirred, degreesToComplete);
         }

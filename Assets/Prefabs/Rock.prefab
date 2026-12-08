@@ -155,3 +155,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   noiseRadius: 10
   lifetime: 10
+  shatterClips:
+  - {fileID: 8300000, guid: 3c5e960abfa6f774591f7ec0d07389e8, type: 3}
+  - {fileID: 8300000, guid: c2fa45d45911199448c09652e5971671, type: 3}
+  volume: 1
+  pitchRange: {x: 0.9, y: 1.1}
+  minHearingDistance: 1
+  maxHearingDistance: 25
+  outputGroup: {fileID: 0}

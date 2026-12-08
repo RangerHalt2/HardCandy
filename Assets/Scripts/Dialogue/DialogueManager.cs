@@ -31,6 +31,11 @@ public class DialogueManager : MonoBehaviour
 
     [HideInInspector] public bool isManuallyContinuing = true;
 
+    //For DialogueAudio and anything else that wants to react to dialogue
+    public event System.Action<DialogueLine, string> LineStarted;   //the line, and the speaker name shown for it
+    public event System.Action<char> LetterTyped;
+    public event System.Action DialogueEnded;
+
     private static DialogueManager instance;
 
     private void Awake()
@@ -114,6 +119,7 @@ public class DialogueManager : MonoBehaviour
             StopCoroutine(typingCoroutine);
         }
 
+        LineStarted?.Invoke(line, name_text_box.text);
         typingCoroutine = StartCoroutine(TypeSentence(line.sentence));
 
         foreach (var panel in choice_panels)
@@ -141,6 +147,7 @@ public class DialogueManager : MonoBehaviour
         foreach (char letter in sentence.ToCharArray())
         {
             dialogue_text.text += letter;
+            LetterTyped?.Invoke(letter);
             yield return new WaitForSeconds(0.02f); //Speed of typing
         }
         isTyping = false;
@@ -237,6 +244,8 @@ public class DialogueManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        DialogueEnded?.Invoke();
 
         if(shouldOutcome)
             HandleDialogueOutcome(outcomeKey);

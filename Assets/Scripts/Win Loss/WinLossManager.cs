@@ -29,6 +29,9 @@ public class WinLossManager : MonoBehaviour
 
     public int DebtLimit => debtLimit;
 
+    //Fired once when the game is over: true if the player won, e.g. for GameEventAudio
+    public event System.Action<bool> GameEnded;
+
     private PlayerMoney playerMoney;
     private bool gameOver = false;
 
@@ -121,6 +124,8 @@ public class WinLossManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        GameEnded?.Invoke(won);
     }
 
     public void ExitGame()

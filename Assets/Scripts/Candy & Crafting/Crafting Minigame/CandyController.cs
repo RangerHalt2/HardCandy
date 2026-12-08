@@ -30,6 +30,10 @@ public class CandyController : MonoBehaviour, IInteractable
 
     private InputHandler m_handler;
 
+    //For CraftingAudio and anything else that wants to react to the station
+    public event System.Action IngredientAdded;
+    public event System.Action CandyFinished;
+
     //LB: work stations should be prefabbed objects and this dragZone in the end will need to be on the prefab and then will be assigned in the prefab
     //LB: if multiple work stations are added in one scene, it would be easy to set up the game to update WHICH workstation they're at and get a reference to the proper drag zone
     [SerializeField] private BoxCollider dragZone;
@@ -109,6 +113,7 @@ public class CandyController : MonoBehaviour, IInteractable
             other.gameObject.SetActive(false);
 
             UpdateCraftButton();
+            IngredientAdded?.Invoke();
         }
     }
     private void RemoveFromStash(GameObject ingredient)
@@ -219,6 +224,7 @@ public class CandyController : MonoBehaviour, IInteractable
 
         ClearPot();
         Exit();
+        CandyFinished?.Invoke();
     }
 
     public void CancelCraft()

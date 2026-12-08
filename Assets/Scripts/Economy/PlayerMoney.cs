@@ -10,14 +10,19 @@ public class PlayerMoney : MonoBehaviour
 
     private int currentMoney = 0;
 
+    //Fired with how much the money went up (positive) or down (negative), e.g. for GameEventAudio
+    public event System.Action<int> MoneyChanged;
+
     // Public getter/setter, hidden in the inspector
     public int CurrentMoney
     {
         get { return currentMoney; }
         set
         {
+            int change = value - currentMoney;
             currentMoney = value;
             UpdateUI();
+            if (change != 0) MoneyChanged?.Invoke(change);
         }
     }
 

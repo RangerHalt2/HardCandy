@@ -39,6 +39,9 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public bool blockInputs = false;
 
+    //Fired after something is thrown, e.g. for PlayerAudio
+    public event System.Action Threw;
+
     public bool IsCrouching { get; private set; }
 
     private float standHeight;
@@ -156,6 +159,7 @@ public class PlayerController : MonoBehaviour
         Transform cam = cameraTransform != null ? cameraTransform : Camera.main.transform;
         Rock rock = Instantiate(projectile, cam.position + cam.forward * 0.6f, Quaternion.identity);
         rock.Throw(cam.forward * throwForce, characterController);
+        Threw?.Invoke();
 
         if (throwable.ConsumeOnThrow)
         {
