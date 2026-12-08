@@ -33,6 +33,10 @@ public class GuardDetection : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private Sprite questionSprite;
     [SerializeField] private Sprite exclamationSprite;
+    [Tooltip("Tint for the \"?\" while suspicion is building")]
+    [SerializeField] private Color questionColor = new Color(1f, 0.85f, 0.1f);
+    [Tooltip("Tint for the \"!\" once the guard has spotted the player")]
+    [SerializeField] private Color exclamationColor = new Color(1f, 0.15f, 0.15f);
 
     [Header("Events")]
     public UnityEvent<Transform> onSpotted;
@@ -134,6 +138,7 @@ public class GuardDetection : MonoBehaviour
 
         icon.enabled = Suspicion > 0f || IsAlerted;
         icon.sprite = IsAlerted ? exclamationSprite : questionSprite;
+        icon.color = IsAlerted ? exclamationColor : questionColor;
         icon.fillAmount = IsAlerted ? 1f : Suspicion / 100f;
     }
 

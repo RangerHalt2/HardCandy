@@ -41915,7 +41915,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCSpawner
   npcPrefab: {fileID: 936666527085272152, guid: 692d8a17a2d992543b7135c5bc15e9d9, type: 3}
-  npcCount: 10
+  npcCount: 300
   schedule: {fileID: 0}
   zonePreferenceVariance: 0.5
   lingerVariance: 0.3
