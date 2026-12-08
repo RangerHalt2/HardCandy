@@ -960,6 +960,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Compartment_Sink (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5230846664544297019, guid: c2fc6ed4c52ecd74fbe806bf133d2924, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2845,6 +2849,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Prep_Table
       objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3352,6 +3360,37 @@ Transform:
   - {fileID: 917567042}
   m_Father: {fileID: 2070703020}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
+--- !u!1 &63630580
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 63630581}
+  m_Layer: 0
+  m_Name: RoamPoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &63630581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63630580}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.2915, y: -0.2847, z: -0.3906}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &64507379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5313,6 +5352,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Compartment_Sink
       objectReference: {fileID: 0}
+    - target: {fileID: 5230846664544297019, guid: c2fc6ed4c52ecd74fbe806bf133d2924, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5536,7 +5579,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -8989,6 +9032,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5973540212738067562, guid: 2a6fb9b53178ac544b049251006e7739, type: 3}
   m_PrefabInstance: {fileID: 154967193}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &155612949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 155612950}
+  m_Layer: 0
+  m_Name: RoamPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &155612950
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155612949}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.3344, y: -0.2847, z: -0.4452}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &157094869
 GameObject:
   m_ObjectHideFlags: 0
@@ -11270,7 +11344,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -12985,6 +13059,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62791354e2df5c247863db57a96d1ce3, type: 3}
+--- !u!1 &238382225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 238382226}
+  m_Layer: 0
+  m_Name: RoamPoint2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &238382226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238382225}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.44, y: -0.44004, z: 0.4396}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &238499578
 GameObject:
   m_ObjectHideFlags: 0
@@ -13097,6 +13202,10 @@ PrefabInstance:
     - target: {fileID: 2167549735964745763, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19146,6 +19255,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Serving_Counter
       objectReference: {fileID: 0}
+    - target: {fileID: 8538088106106402364, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19189,7 +19302,13 @@ Transform:
   m_LocalPosition: {x: -9.8, y: 5.527, z: -43.22}
   m_LocalScale: {x: 13, y: 4, z: 13}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 563340016}
+  - {fileID: 1481738586}
+  - {fileID: 238382226}
+  - {fileID: 604869077}
+  - {fileID: 1706393510}
+  - {fileID: 623462889}
   m_Father: {fileID: 1884104430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &341875922
@@ -19284,8 +19403,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PrisonZone
   zoneName: Library
   securityLevel: {fileID: 11400000, guid: da2f2345a7d6ca346a5fe10f6b33d299, type: 2}
-  spawnPoints: []
-  roamWaypoints: []
+  spawnPoints:
+  - {fileID: 563340016}
+  roamWaypoints:
+  - {fileID: 563340016}
+  - {fileID: 1481738586}
+  - {fileID: 238382226}
+  - {fileID: 604869077}
+  - {fileID: 1706393510}
+  - {fileID: 623462889}
 --- !u!114 &341875926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21468,13 +21594,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1056626516640402660, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 377787827}
   m_SourcePrefab: {fileID: 100100000, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
 --- !u!4 &377787825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 423959156897896030, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
   m_PrefabInstance: {fileID: 377787824}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &377787826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1056626516640402660, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
+  m_PrefabInstance: {fileID: 377787824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &377787827
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377787826}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.012, y: 0.012, z: 0.004}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0.004}
+  m_TimeToStationary: 0.5
 --- !u!1001 &377990532
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25066,7 +25216,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -28116,7 +28266,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -29730,6 +29880,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Library_Bookshelf_Tall (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6170766730911852670, guid: 45e914ce660e57741a956e800984bb8a, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29853,7 +30007,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.481
+      value: -12.743
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29920,7 +30074,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -31481,6 +31635,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8516090995322254311, guid: cff47708b669c444588897dda05d05b1, type: 3}
   m_PrefabInstance: {fileID: 563246520}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &563340015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 563340016}
+  m_Layer: 0
+  m_Name: SpawnPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &563340016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563340015}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.45824963, y: -0.44004, z: -0.4276575}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &563519372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32423,11 +32608,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.75
+      value: 0.019
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.5499995
+      value: -3.646
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -32496,9 +32681,9 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.012, y: 0.012, z: 0.004}
+  m_Extents: {x: 0.012, y: 0.012, z: 0.005}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -32723,7 +32908,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -33755,6 +33940,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Compartment_Sink (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5230846664544297019, guid: c2fc6ed4c52ecd74fbe806bf133d2924, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33972,6 +34161,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5973540212738067562, guid: 2a6fb9b53178ac544b049251006e7739, type: 3}
   m_PrefabInstance: {fileID: 603862264}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &604869076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 604869077}
+  m_Layer: 0
+  m_Name: RoamPoint3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &604869077
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604869076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.4104, y: -0.44004, z: 0.4396}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &605460484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34838,7 +35058,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1142297811730021061, guid: c7e5ac7c20a805244a87020c480d51e8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.50000006
+      value: -0.01
       objectReference: {fileID: 0}
     - target: {fileID: 1142297811730021061, guid: c7e5ac7c20a805244a87020c480d51e8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -34925,7 +35145,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -35269,6 +35489,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 623421043}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &623462888
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623462889}
+  m_Layer: 0
+  m_Name: RoamPoint5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &623462889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623462888}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.227, y: -0.44004, z: 0.0397}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &624451956
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35549,6 +35800,10 @@ PrefabInstance:
     - target: {fileID: 2167549735964745763, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36260,7 +36515,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -36743,6 +36998,10 @@ PrefabInstance:
     - target: {fileID: 909496379241261056, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Serving_Counter (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8538088106106402364, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42109,6 +42368,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 329865378}
     m_Modifications:
+    - target: {fileID: 3431231116879316961, guid: beac9ce2eae1c864fba4f99efc90bb21, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8631608996519355769, guid: beac9ce2eae1c864fba4f99efc90bb21, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Kettle
@@ -48079,6 +48342,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7167704459749447204, guid: fcb4da46dfcad9846bf06ba103b8d7b7, type: 3}
   m_PrefabInstance: {fileID: 817735936}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &817973549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 817973550}
+  m_Layer: 0
+  m_Name: RoamPoint (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &817973550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817973549}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0379, y: -0.2847, z: -0.2829}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &820329509
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48450,7 +48744,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.394
+      value: -8.888
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48517,7 +48811,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -49427,7 +49721,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.75000024
+      value: 0.222
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -49435,7 +49729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.45
+      value: -18.572
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -49502,7 +49796,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -51221,6 +51515,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51294,6 +51592,10 @@ PrefabInstance:
     - target: {fileID: 909496379241261056, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Serving_Counter (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8538088106106402364, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51833,6 +52135,10 @@ PrefabInstance:
     - target: {fileID: 5666949572403536689, guid: 47e89b060e50ad34d8f8214824ec2364, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004490253173575837, guid: 47e89b060e50ad34d8f8214824ec2364, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56750,7 +57056,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.394
+      value: -8.756
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -56817,7 +57123,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -63203,7 +63509,13 @@ Transform:
   m_LocalPosition: {x: -13.97, y: 1.2816591, z: -60.06}
   m_LocalScale: {x: 9.5, y: 4.3, z: 17}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1210163460}
+  - {fileID: 155612950}
+  - {fileID: 63630581}
+  - {fileID: 817973550}
+  - {fileID: 1549783969}
+  - {fileID: 1430063915}
   m_Father: {fileID: 1884104430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1086961391
@@ -63220,8 +63532,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PrisonZone
   zoneName: Kitchen
   securityLevel: {fileID: 11400000, guid: 272157cc8b7bb384d8ba1f8eb6fa75dc, type: 2}
-  spawnPoints: []
-  roamWaypoints: []
+  spawnPoints:
+  - {fileID: 1210163460}
+  roamWaypoints:
+  - {fileID: 155612950}
+  - {fileID: 63630581}
+  - {fileID: 817973550}
+  - {fileID: 1549783969}
+  - {fileID: 1430063915}
+  - {fileID: 1210163460}
 --- !u!114 &1086961392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63361,7 +63680,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.473
+      value: 10.922
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -63369,7 +63688,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -20.556
+      value: -20.341
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -63436,7 +63755,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -63717,7 +64036,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -68829,6 +69148,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1556211734}
     m_Modifications:
+    - target: {fileID: 3431231116879316961, guid: beac9ce2eae1c864fba4f99efc90bb21, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8631608996519355769, guid: beac9ce2eae1c864fba4f99efc90bb21, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Kettle
@@ -71146,6 +71469,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1728464557887345757, guid: 337452c64dec1ce4f947b29b94064732, type: 3}
   m_PrefabInstance: {fileID: 1210067700}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1210163459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1210163460}
+  m_Layer: 0
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1210163460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210163459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.186, y: -0.2847, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1210996368
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71655,6 +72009,10 @@ PrefabInstance:
     - target: {fileID: 4210364182460047192, guid: 45e914ce660e57741a956e800984bb8a, type: 3}
       propertyPath: m_Name
       value: Library_Bookshelf_Tall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6170766730911852670, guid: 45e914ce660e57741a956e800984bb8a, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73332,6 +73690,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73832,6 +74194,10 @@ PrefabInstance:
     - target: {fileID: 909496379241261056, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Serving_Counter (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8538088106106402364, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -74688,6 +75054,10 @@ PrefabInstance:
     - target: {fileID: 2167549735964745763, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -79106,7 +79476,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -81008,6 +81378,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -81422,6 +81796,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1556211734}
     m_Modifications:
+    - target: {fileID: 3942578751157427963, guid: e5337983080d4b547b02a01e1160a1a3, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8416330425064712098, guid: e5337983080d4b547b02a01e1160a1a3, type: 3}
       propertyPath: m_Name
       value: Plunger
@@ -84968,6 +85346,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8516090995322254311, guid: cff47708b669c444588897dda05d05b1, type: 3}
   m_PrefabInstance: {fileID: 1429370124}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1430063914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1430063915}
+  m_Layer: 0
+  m_Name: RoamPoint (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1430063915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430063914}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.308, y: -0.2847, z: 0.4177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1430138625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86200,7 +86609,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -88272,6 +88681,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1319774596776454975, guid: 2eb57d377ea762247b9d6072ab907631, type: 3}
   m_PrefabInstance: {fileID: 1480687770}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1481738585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481738586}
+  m_Layer: 0
+  m_Name: RoamPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1481738586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481738585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.44, y: -0.44004, z: -0.4276575}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1482038336
 GameObject:
   m_ObjectHideFlags: 0
@@ -90628,7 +91068,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -92204,6 +92644,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1220243998612516660, guid: b342bda1bdb54c518e4af7856f7d47fe, type: 3}
   m_PrefabInstance: {fileID: 1548028133}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1549783968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1549783969}
+  m_Layer: 0
+  m_Name: RoamPoint (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1549783969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1549783968}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.372, y: -0.2847, z: 0.1464}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086961390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1550637020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96287,6 +96758,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Library_Bookshelf_Tall (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6170766730911852670, guid: 45e914ce660e57741a956e800984bb8a, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -96422,6 +96897,10 @@ PrefabInstance:
     - target: {fileID: 3085252729721458041, guid: b6a7b5a8e5693c445ab6be33a2f8f259, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Tilting_Skillet
+      objectReference: {fileID: 0}
+    - target: {fileID: 8514860328481889770, guid: b6a7b5a8e5693c445ab6be33a2f8f259, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -96667,6 +97146,10 @@ PrefabInstance:
     - target: {fileID: 3085252729721458041, guid: b6a7b5a8e5693c445ab6be33a2f8f259, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Tilting_Skillet (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8514860328481889770, guid: b6a7b5a8e5693c445ab6be33a2f8f259, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -101850,6 +102333,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1728464557887345757, guid: 337452c64dec1ce4f947b29b94064732, type: 3}
   m_PrefabInstance: {fileID: 1705370783}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1706393509
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1706393510}
+  m_Layer: 0
+  m_Name: RoamPoint4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1706393510
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706393509}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.227, y: -0.44004, z: -0.104}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 341875921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1707817233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -105315,6 +105829,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -105615,7 +106133,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.75000024
+      value: 0.231
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -105690,7 +106208,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -110018,13 +110536,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1056626516640402660, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1840211272}
   m_SourcePrefab: {fileID: 100100000, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
 --- !u!4 &1840211270 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 423959156897896030, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
   m_PrefabInstance: {fileID: 1840211269}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1840211271 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1056626516640402660, guid: 7ad4c1c936e43ff4cbf9bbd7afc04286, type: 3}
+  m_PrefabInstance: {fileID: 1840211269}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1840211272
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840211271}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.012, y: 0.012, z: 0.004}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0.004}
+  m_TimeToStationary: 0.5
 --- !u!1001 &1840256987
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -113326,7 +113868,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -114041,6 +114583,10 @@ PrefabInstance:
     - target: {fileID: 2167549735964745763, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
       propertyPath: m_Name
       value: Cafeteria_Prep_Table (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4349038423079858257, guid: ddf6810ce90ca6747bf4a4d37e1350f6, type: 3}
+      propertyPath: m_Carve
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -118600,6 +119146,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cafeteria_Serving_Counter (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8538088106106402364, guid: 072f0a123b43bef4f999d141518b76a5, type: 3}
+      propertyPath: m_Carve
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -119273,7 +119823,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -16.387
+      value: -16.423
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fd7dae84e3aebad4ab1420587ce2578d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -119340,7 +119890,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -120263,7 +120813,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
@@ -125805,7 +126355,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.012, y: 0.012, z: 0.004}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0.004}
   m_TimeToStationary: 0.5
