@@ -72,22 +72,36 @@ public class CandyIngredient : MonoBehaviour, IPickUp, IInteractable, IContraban
     {
         if (attachedModel != null) Destroy(attachedModel);
 
-        attachedModel = Instantiate(modelPrefab, transform);
+        GameObject inactiveHolder = new GameObject("Model Holder");
+        inactiveHolder.SetActive(false);
+
+        attachedModel = Instantiate(modelPrefab, inactiveHolder.transform);
         attachedModel.name = modelPrefab.name;
+        StripToVisuals(attachedModel);
 
         Transform model = attachedModel.transform;
+        model.SetParent(transform, false);
         model.localPosition = candyIngredient.ModelOffset;
         model.localRotation = Quaternion.Euler(candyIngredient.ModelRotation);
         model.localScale = modelPrefab.transform.localScale * candyIngredient.ModelScale;
+        Destroy(inactiveHolder);
 
-        foreach (Collider modelCollider in attachedModel.GetComponentsInChildren<Collider>(true)) Destroy(modelCollider);
-        foreach (Rigidbody modelBody in attachedModel.GetComponentsInChildren<Rigidbody>(true)) Destroy(modelBody);
         foreach (Transform child in attachedModel.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = gameObject.layer;
 
         MeshRenderer placeholder = GetComponent<MeshRenderer>();
         if (placeholder != null) placeholder.enabled = false;
 
         FitColliderToModel();
+    }
+
+    private static void StripToVisuals(GameObject model)
+    {
+        foreach (MonoBehaviour behaviour in model.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(behaviour);
+        foreach (Joint joint in model.GetComponentsInChildren<Joint>(true)) DestroyImmediate(joint);
+        foreach (Collider modelCollider in model.GetComponentsInChildren<Collider>(true)) DestroyImmediate(modelCollider);
+        foreach (Rigidbody body in model.GetComponentsInChildren<Rigidbody>(true)) DestroyImmediate(body);
+        foreach (UnityEngine.AI.NavMeshAgent agent in model.GetComponentsInChildren<UnityEngine.AI.NavMeshAgent>(true)) DestroyImmediate(agent);
+        foreach (AudioSource source in model.GetComponentsInChildren<AudioSource>(true)) DestroyImmediate(source);
     }
 
     private void FitColliderToModel()

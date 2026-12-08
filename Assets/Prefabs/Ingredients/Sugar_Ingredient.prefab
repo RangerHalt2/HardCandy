@@ -11,18 +11,18 @@ PrefabInstance:
     - target: {fileID: 6201488177918928229, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -5980573418088786491, guid: 3a7f7ce26f3d54b4982130a6c00d7886, type: 3}
+      objectReference: {fileID: 4197976426517617919, guid: 01d3e6a9b8b8e87498801f2e8810f243, type: 3}
     - target: {fileID: 7043567356935367360, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.38
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7043567356935367360, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.868
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7043567356935367360, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.035
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7043567356935367360, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -81,7 +81,7 @@ PrefabInstance:
       addedObject: {fileID: 1429423848167590318}
     - targetCorrespondingSourceObject: {fileID: 7706810828889731194, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3456476885326870487}
+      addedObject: {fileID: 3381535934891539939}
   m_SourcePrefab: {fileID: 100100000, guid: 9680116aa0d50474e9a4177e83b7f4c6, type: 3}
 --- !u!1 &4987030314458162283 stripped
 GameObject:
@@ -130,7 +130,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &3456476885326870487
+--- !u!65 &3381535934891539939
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,5 +149,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.13682485, y: 0.043478608, z: 0.08261347}
-  m_Center: {x: 0.0070365667, y: 0.021804035, z: -0.007083416}
+  m_Size: {x: 0.23146987, y: 0.30355576, z: 0.20983887}
+  m_Center: {x: 0, y: -0.06399648, z: 0}

@@ -209,7 +209,7 @@ public class CandyController : MonoBehaviour, IInteractable
         {
             candyRef.CandyName = candyName;
             candyRef.traits = CollectTraits(potIngredients);
-            candyRef.isContraband = potIngredients.Exists(ingredient => ingredient.IsContraband);
+            candyRef.isContraband = candyRef.isContraband || potIngredients.Exists(ingredient => ingredient.IsContraband);
         }
         else
         {

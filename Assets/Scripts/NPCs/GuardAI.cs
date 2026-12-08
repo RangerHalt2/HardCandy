@@ -55,6 +55,9 @@ public class GuardAI : MonoBehaviour, IInteractable
     [Tooltip("Suspicion left on the meter when a chase ends because the guard lost sight of the player")]
     [Range(0f, 100f)]
     [SerializeField] private float suspicionAfterLosingSight = 50f;
+    [Tooltip("Suspicion multiplier while the guard can see the player holding contraband (the selected hotbar item). Used anywhere, even in Unrestricted zones; a stricter zone's multiplier wins if it's higher")]
+    [Min(0f)]
+    [SerializeField] private float heldContrabandSuspicion = 1.5f;
 
     [Header("Animation")]
     [SerializeField] private string walkingParameter = "isWalking";
@@ -120,6 +123,7 @@ public class GuardAI : MonoBehaviour, IInteractable
     private NavMeshAgent agent;
     private PlayerController cachedPlayer;
     private GuardDetection detection;
+    private PlayerInventory playerInventoryCache;
     private Animator animator;
     private int walkingHash;
     private bool hasWalkingParameter;
@@ -244,9 +248,22 @@ public class GuardAI : MonoBehaviour, IInteractable
         if (detection == null) return;
 
         PrisonZone playerZone = PrisonZone.CurrentPlayerZone;
-        detection.locationModifier = playerZone != null && playerZone.SecurityLevel != null
+        float modifier = playerZone != null && playerZone.SecurityLevel != null
             ? playerZone.SecurityLevel.SuspicionMultiplier
             : suspicionOutsideZones;
+
+        if (IsPlayerHoldingContraband()) modifier = Mathf.Max(modifier, heldContrabandSuspicion);
+
+        detection.locationModifier = modifier;
+    }
+
+    private bool IsPlayerHoldingContraband()
+    {
+        if (playerInventoryCache == null) playerInventoryCache = FindAnyObjectByType<PlayerInventory>();
+        if (playerInventoryCache == null || playerInventoryCache.inventory == null || playerInventoryCache.Size == 0) return false;
+
+        int slot = Mathf.Clamp(playerInventoryCache.selectedInventorySlot, 0, playerInventoryCache.Size - 1);
+        return Contraband.IsContraband(playerInventoryCache.GetItem(slot));
     }
 
     private void HandleSpotted(Transform target)
@@ -549,6 +566,12 @@ public class GuardAI : MonoBehaviour, IInteractable
             bool foundContraband = PerformShakedown(playerInventory, playerMoney);
             TeleportPlayerToClosestSafeZone(playerController);
             return;
+        }
+
+        // every catch includes a search of the whole inventory, so swapping items mid-chase doesn't hide anything
+        if (PerformShakedown(playerInventory, playerMoney))
+        {
+            Debug.Log($"[GuardAI] {name} searched the player and confiscated contraband.");
         }
 
         // restricted zone: first catch is a warning, getting caught again while warned is punished straight away

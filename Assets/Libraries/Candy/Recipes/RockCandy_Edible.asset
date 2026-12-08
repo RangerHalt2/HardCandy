@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0ae3e0acb725734796c2292817da409, type: 3}
   m_Name: RockCandy_Edible
   m_EditorClassIdentifier: Assembly-CSharp::CandyRecipe_ScriptableObjects
-  CandyName: Hard Rock Candy
+  CandyName: Sour Rock Candy
   Ingredients:
   - {fileID: 11400000, guid: 569ad4aa17a1d324d94d72e35dca2dd6, type: 2}
   - {fileID: 11400000, guid: 57c3477495620e444af7d0be217cbe1d, type: 2}
-  CandyPrefab: {fileID: 7296005144126031283, guid: b35c25187ded0ed4ba8fe3a4395a5811, type: 3}
+  CandyPrefab: {fileID: 7296005144126031283, guid: 91d391673fc3c3b4182d1f2920d95733, type: 3}

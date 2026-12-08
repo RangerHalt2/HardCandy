@@ -8,7 +8,7 @@ public class Candy : MonoBehaviour, IInteractable, IPickUp, IContraband
     public string CandyName;
     public List<Traits_ScriptableObjects> traits;
 
-    [Tooltip("Set when crafted: true if any ingredient was contraband")]
+    [Tooltip("Tick on a candy prefab to make it always contraband. Crafted candy is also contraband if any ingredient was")]
     public bool isContraband;
     public bool IsContraband => isContraband;
 
