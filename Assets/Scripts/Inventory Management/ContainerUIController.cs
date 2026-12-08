@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI; 
+using UnityEngine.InputSystem;
 
 public class ContainerUIController : MonoBehaviour
 {
@@ -19,6 +20,9 @@ public class ContainerUIController : MonoBehaviour
     private SaleContainer saleContainer;
 
     [SerializeField] private Button sellButton;
+
+    private bool pauseWasAllowed = true;
+    private bool blockingPause;
 
     // ItemStash implements IItemContainer, so existing callers passing an ItemStash still compile
     public void SpawnInventorySlots(IItemContainer container)
@@ -61,6 +65,7 @@ public class ContainerUIController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         pc.blockInputs = true;
+        BlockPause();
 
         if (container is Component c)
         {
@@ -98,7 +103,36 @@ public class ContainerUIController : MonoBehaviour
         containerSlots.Clear();
     }
 
-    public void Exit()
+    private void Update()
+    {
+        if (EscapePressedThisFrame()) Close(false);
+    }
+
+    private static bool EscapePressedThisFrame()
+    {
+        if (InputHandler.Instance != null && InputHandler.Instance.escapeAction != null)
+            return InputHandler.Instance.escapeAction.WasPressedThisFrame();
+        return Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+    }
+
+    private void BlockPause()
+    {
+        if (PauseController.instance == null || blockingPause) return;
+        pauseWasAllowed = PauseController.instance.canPause;
+        PauseController.instance.canPause = false;
+        blockingPause = true;
+    }
+
+    private void RestorePause()
+    {
+        if (!blockingPause) return;
+        if (PauseController.instance != null) PauseController.instance.canPause = pauseWasAllowed;
+        blockingPause = false;
+    }
+
+    public void Exit() => Close(true);
+
+    private void Close(bool continueToStation)
     {
         ClearSlots();   // each slot unsubscribes from SlotChanged in OnDestroy
 
@@ -110,7 +144,9 @@ public class ContainerUIController : MonoBehaviour
 
         if (pc != null) pc.blockInputs = false;
 
-        if(c_controller != null && hasCandyController)
+        RestorePause();
+
+        if(continueToStation && c_controller != null && hasCandyController)
         {
             c_controller.Enter();
         }

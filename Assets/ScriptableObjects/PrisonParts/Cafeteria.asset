@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Cafeteria
   m_EditorClassIdentifier: Assembly-CSharp::PrisonPart_ScriptableObjects
   PartName: Cafeteria
-  Cost: 200
+  Cost: 50
