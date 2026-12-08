@@ -114805,6 +114805,26 @@ PrefabInstance:
       propertyPath: 'craftingSteps.Array.data[1]'
       value: 
       objectReference: {fileID: 1692008179}
+    - target: {fileID: 1372441655750191082, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.147
+      objectReference: {fileID: 0}
+    - target: {fileID: 1372441655750191082, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.997
+      objectReference: {fileID: 0}
+    - target: {fileID: 1728565212819957600, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.234
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639553174156104364, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.23399998
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639553174156104364, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.092000395
+      objectReference: {fileID: 0}
     - target: {fileID: 6707949039522807694, guid: 5c165d22a0de2964a80b71a3d628420d, type: 3}
       propertyPath: stirUI
       value: 
@@ -115702,6 +115722,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1296568151635747268, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1926645378}
+    - targetCorrespondingSourceObject: {fileID: 1296568151635747268, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1926645385}
   m_SourcePrefab: {fileID: 100100000, guid: a6700814d42dc734f9a277b5a994bc4f, type: 3}
 --- !u!224 &1926645371 stripped
 RectTransform:
@@ -115721,6 +115744,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPage
   needsCursor: 0
+--- !u!114 &1926645385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487121547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40a05bff3a750cf4193567839bf63c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseFix
 --- !u!1001 &1928109497
 PrefabInstance:
   m_ObjectHideFlags: 0

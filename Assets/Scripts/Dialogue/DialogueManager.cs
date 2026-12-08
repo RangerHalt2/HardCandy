@@ -38,6 +38,8 @@ public class DialogueManager : MonoBehaviour
 
     private static DialogueManager instance;
 
+    public static bool IsDialogueActive => instance != null && instance.isActive;
+
     private void Awake()
     {
         //Only one manager should run. A second one waking up later (e.g. on the dialogue canvas when it gets shown) would hide the dialogue in its Start

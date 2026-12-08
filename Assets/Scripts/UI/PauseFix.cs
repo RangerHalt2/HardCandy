@@ -2,13 +2,31 @@ using UnityEngine;
 
 public class PauseFix : MonoBehaviour
 {
+    private Canvas canvas;
+
+    private void Awake()
+    {
+        canvas = GetComponent<Canvas>();
+    }
+
     private void OnEnable()
     {
-        if (PauseController.instance != null) PauseController.instance.canPause = !PauseController.instance.canPause;
+        Refresh();
+    }
+
+    private void Update()
+    {
+        Refresh();
     }
 
     private void OnDisable()
     {
-        if (PauseController.instance != null) PauseController.instance.canPause = !PauseController.instance.canPause;
+        PauseController.Unblock(this);
+    }
+
+    private void Refresh()
+    {
+        if (canvas == null || canvas.enabled) PauseController.Block(this);
+        else PauseController.Unblock(this);
     }
 }

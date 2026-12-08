@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7481151805389042129}
   - component: {fileID: 3985356103945116340}
   - component: {fileID: 3147065797858492918}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 6260968214913521019}
   - component: {fileID: 7348298802130556973}
   - component: {fileID: 1237996209193366765}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Suspicion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 3184572906635119482}
   - component: {fileID: 9085890430018981040}
   - component: {fileID: 3799260532544394523}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: GuardTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348,6 +348,10 @@ MonoBehaviour:
   chaseSightRange: 20
   initialZone: {fileID: 0}
   catchDistance: 1.8
+  catchReachHeight: 2.5
+  offNavMeshCatchRadius: 3
+  onNavMeshTolerance: 0.75
+  debugCatch: 0
   chaseOnInteract: 1
   chaseStartGraceTime: 1.5
   autoChaseWhenPlayerInZone: 1
@@ -387,6 +391,8 @@ MonoBehaviour:
   icon: {fileID: 3147065797858492918}
   questionSprite: {fileID: 21300000, guid: 3511c0db0c57c804c9915fc334e6f972, type: 3}
   exclamationSprite: {fileID: 21300000, guid: 0cc7160b203aba54abb604001bfe31d5, type: 3}
+  questionColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  exclamationColor: {r: 1, g: 0.15, b: 0.15, a: 1}
   onSpotted:
     m_PersistentCalls:
       m_Calls: []

@@ -41,7 +41,16 @@ public class GuardAI : MonoBehaviour, IInteractable
     private bool isInitialized = false;
 
     [Header("Chase & Testing Settings")]
+    [Tooltip("Horizontal distance at which the guard grabs the player")]
     [SerializeField] private float catchDistance = 1.8f;
+    [Tooltip("How far above or below the guard the player can be and still be grabbed, e.g. standing on a table")]
+    [Min(0f)] [SerializeField] private float catchReachHeight = 2.5f;
+    [Tooltip("When the player is somewhere guards can't walk (on furniture, mid-jump), the guard runs to the last walkable spot the player stood on and grabs them if they're within this distance")]
+    [Min(0f)] [SerializeField] private float offNavMeshCatchRadius = 3f;
+    [Tooltip("How close the player's feet must be to walkable ground to count as standing on the NavMesh")]
+    [Min(0.1f)] [SerializeField] private float onNavMeshTolerance = 0.75f;
+    [Tooltip("Log chase distances twice a second while chasing")]
+    [SerializeField] private bool debugCatch = false;
     [SerializeField] private bool chaseOnInteract = false;
     [SerializeField] private float chaseStartGraceTime = 1.5f;
     [Tooltip("Only used by guards without a GuardDetection: chase whenever the player is in this guard's zone and within Auto Detect Range")]
@@ -135,6 +144,11 @@ public class GuardAI : MonoBehaviour, IInteractable
     private int currentWaypointIndex = 0;
     private bool isWaiting = false;
     private float currentChaseTimer = 0f;
+    private float nextCatchDebugTime;
+    private Vector3 chaseDestination;
+    private bool hasChaseDestination;
+    private Vector3 lastPlayerNavMeshPosition;
+    private bool hasPlayerNavMeshPosition;
     private float postCatchCooldown = 0f;
 
     private Vector3 lastKnownPosition;
@@ -380,6 +394,8 @@ public class GuardAI : MonoBehaviour, IInteractable
         CurrentState = GuardState.Chasing;
         agent.speed = chaseSpeed;
         currentChaseTimer = 0f;
+        hasChaseDestination = false;
+        hasPlayerNavMeshPosition = false;
         timeWithoutLineOfSight = 0f;
 
         if (chaseTarget != null)
@@ -387,18 +403,14 @@ public class GuardAI : MonoBehaviour, IInteractable
             lastKnownPosition = chaseTarget.position;
         }
 
-        if (agent.isOnNavMesh)
-        {
-            agent.isStopped = false;
-            agent.SetDestination(chaseTarget.position);
-        }
+        if (agent.isOnNavMesh) agent.isStopped = false;
+        if (chaseTarget != null) MoveTo(FallbackChasePoint(chaseTarget));
     }
 
     private void UpdateChase()
     {
         if (chaseTarget == null)
         {
-            // lost the target, search around last position
             if (detection != null) detection.ClearAlert(suspicionAfterLosingSight);
             StartSearching(lastKnownPosition);
             return;
@@ -406,26 +418,28 @@ public class GuardAI : MonoBehaviour, IInteractable
 
         currentChaseTimer += Time.deltaTime;
 
-        bool canSeeTarget = HasLineOfSightTo(chaseTarget);
+        bool playerOnNavMesh = TryGetPlayerNavMeshPosition(chaseTarget, out Vector3 playerNavMeshPosition);
+        if (playerOnNavMesh)
+        {
+            lastPlayerNavMeshPosition = playerNavMeshPosition;
+            hasPlayerNavMeshPosition = true;
+        }
 
-        if (canSeeTarget)
+        Vector3 chasePoint = playerOnNavMesh ? playerNavMeshPosition : FallbackChasePoint(chaseTarget);
+
+        bool canSeeTarget = HasLineOfSightTo(chaseTarget);
+        bool besideTakeoffSpot = !playerOnNavMesh && hasPlayerNavMeshPosition && Vector3.Distance(lastPlayerNavMeshPosition, chaseTarget.position) <= offNavMeshCatchRadius * 2f;
+
+        if (canSeeTarget || besideTakeoffSpot)
         {
             timeWithoutLineOfSight = 0f;
-            lastKnownPosition = chaseTarget.position;
-
-            if (agent.isOnNavMesh)
-            {
-                agent.SetDestination(chaseTarget.position);
-            }
+            lastKnownPosition = chasePoint;
+            MoveTo(chasePoint);
         }
         else
         {
             timeWithoutLineOfSight += Time.deltaTime;
-
-            if (agent.isOnNavMesh)
-            {
-                agent.SetDestination(lastKnownPosition);
-            }
+            MoveTo(lastKnownPosition);
 
             if (timeWithoutLineOfSight >= loseSightDuration)
             {
@@ -436,18 +450,65 @@ public class GuardAI : MonoBehaviour, IInteractable
             }
         }
 
-        if (canSeeTarget && currentChaseTimer >= chaseStartGraceTime)
+        Vector3 offset = chaseTarget.position - transform.position;
+        float distance = offset.magnitude;
+        float verticalDistance = Mathf.Abs(offset.y);
+        offset.y = 0f;
+        float horizontalDistance = offset.magnitude;
+
+        if (debugCatch && Time.time >= nextCatchDebugTime)
         {
-            float distanceToTarget = Vector3.Distance(transform.position, chaseTarget.position);
-            if (distanceToTarget <= catchDistance)
-            {
-                Debug.Log("[GuardAI] Guard caught the player!");
-                postCatchCooldown = 4f;
-                EnterPatrolState();
-                if (detection != null) detection.ClearAlert(0f);
-                Detected();
-            }
+            nextCatchDebugTime = Time.time + 0.5f;
+            Debug.Log($"[GuardAI] {name} chase: sees player {canSeeTarget}, player on NavMesh {playerOnNavMesh}, distance {distance:0.00} m (horizontal {horizontalDistance:0.00}, vertical {verticalDistance:0.00}), heading to {chasePoint}");
         }
+
+        if (currentChaseTimer < chaseStartGraceTime) return;
+
+        bool grabbed = canSeeTarget && horizontalDistance <= catchDistance && verticalDistance <= catchReachHeight;
+        bool grabbedOffNavMesh = !playerOnNavMesh && distance <= offNavMeshCatchRadius;
+        if (grabbed || grabbedOffNavMesh) CatchPlayer();
+    }
+
+    private Vector3 FallbackChasePoint(Transform target)
+    {
+        if (hasPlayerNavMeshPosition) return lastPlayerNavMeshPosition;
+        if (NavMesh.SamplePosition(FeetOf(target), out NavMeshHit hit, offNavMeshCatchRadius, agent.areaMask)) return hit.position;
+        return target.position;
+    }
+
+    private void MoveTo(Vector3 point)
+    {
+        if (!agent.isOnNavMesh) return;
+        if (hasChaseDestination && (chaseDestination - point).sqrMagnitude < 0.25f) return;
+
+        hasChaseDestination = agent.SetDestination(point);
+        chaseDestination = point;
+    }
+
+    private bool TryGetPlayerNavMeshPosition(Transform target, out Vector3 navMeshPosition)
+    {
+        navMeshPosition = target.position;
+        if (!NavMesh.SamplePosition(FeetOf(target), out NavMeshHit hit, onNavMeshTolerance, agent.areaMask)) return false;
+
+        navMeshPosition = hit.position;
+        return true;
+    }
+
+    private static Vector3 FeetOf(Transform target)
+    {
+        Collider body = target.GetComponent<Collider>();
+        if (body == null) return target.position;
+        Bounds bounds = body.bounds;
+        return new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+    }
+
+    private void CatchPlayer()
+    {
+        Debug.Log("[GuardAI] Guard caught the player!");
+        postCatchCooldown = 4f;
+        EnterPatrolState();
+        if (detection != null) detection.ClearAlert(0f);
+        Detected();
     }
 
     private bool HasLineOfSightTo(Transform target)
@@ -455,26 +516,26 @@ public class GuardAI : MonoBehaviour, IInteractable
         if (target == null) return false;
 
         Vector3 origin = transform.position + Vector3.up * eyeHeight;
-        Vector3 destination = target.position + Vector3.up * eyeHeight;
 
-        if (Vector3.Distance(origin, destination) > chaseSightRange)
+        PlayerController player = target.GetComponent<PlayerController>();
+        if (player != null)
         {
-            return false;
-        }
-
-        bool blockedByWall = Physics.Linecast(origin, destination, out RaycastHit hit, obstacleMask, QueryTriggerInteraction.Ignore);
-
-        if (blockedByWall)
-        {
-            if (hit.transform == target || hit.transform.IsChildOf(target))
+            foreach (Vector3 point in player.GetDetectionPoints())
             {
-                return true;
+                if (CanSeePoint(origin, point, target)) return true;
             }
             return false;
         }
-        return true;
+
+        return CanSeePoint(origin, target.position + Vector3.up * eyeHeight, target);
     }
 
+    private bool CanSeePoint(Vector3 origin, Vector3 point, Transform target)
+    {
+        if (Vector3.Distance(origin, point) > chaseSightRange) return false;
+        if (!Physics.Linecast(origin, point, out RaycastHit hit, obstacleMask, QueryTriggerInteraction.Ignore)) return true;
+        return hit.transform == target || hit.transform.IsChildOf(target) || hit.transform == transform || hit.transform.IsChildOf(transform);
+    }
 
     // searching state
 
