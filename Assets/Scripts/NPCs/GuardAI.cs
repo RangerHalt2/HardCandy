@@ -585,7 +585,7 @@ public class GuardAI : MonoBehaviour, IInteractable
             }
             else
             {
-                warning.Begin(security.WarningDuration, trespassPenalty);
+                warning.Begin(security.WarningDuration, trespassPenalty, AssignedZone);
             }
         }
     }
@@ -637,7 +637,7 @@ public class GuardAI : MonoBehaviour, IInteractable
             Debug.LogWarning("[GuardAI] No GuardManager in the scene; can't teleport the player.");
             return;
         }
-        GuardManager.Instance.TeleportPlayerToClosestSafeZone(player);
+        GuardManager.Instance.TeleportPlayerForZone(player, AssignedZone);
     }
 
 }

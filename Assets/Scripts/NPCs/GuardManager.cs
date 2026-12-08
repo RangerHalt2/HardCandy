@@ -87,11 +87,28 @@ public class GuardManager : MonoBehaviour
             return false;
         }
 
-        Transform dest = safeZone.GetSpawnPoint(0);
+        MovePlayer(player, safeZone.GetSpawnPoint(0).position);
+        return true;
+    }
+
+    public bool TeleportPlayerForZone(PlayerController player, PrisonZone catchingZone)
+    {
+        if (player == null) return false;
+
+        if (catchingZone != null && catchingZone.PlayerReturnPoint != null)
+        {
+            MovePlayer(player, catchingZone.PlayerReturnPoint.position);
+            return true;
+        }
+
+        return TeleportPlayerToClosestSafeZone(player);
+    }
+
+    private static void MovePlayer(PlayerController player, Vector3 position)
+    {
         CharacterController cc = player.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
-        player.transform.position = dest.position;
+        player.transform.position = position;
         if (cc != null) cc.enabled = true;
-        return true;
     }
 }

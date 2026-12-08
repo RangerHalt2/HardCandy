@@ -23,6 +23,7 @@ public class TrespassWarning : MonoBehaviour
     public event Action<bool> Ended;
 
     private int penalty;
+    private PrisonZone returnZone;
 
     private void Awake()
     {
@@ -39,10 +40,11 @@ public class TrespassWarning : MonoBehaviour
         if (instance != null) instance.Cancel();
     }
 
-    public void Begin(float duration, int trespassPenalty)
+    public void Begin(float duration, int trespassPenalty, PrisonZone catchingZone = null)
     {
         if (IsActive) return;
 
+        returnZone = catchingZone;
         Duration = Mathf.Max(0f, duration);
         RemainingSeconds = Duration;
         penalty = Mathf.Abs(trespassPenalty);
@@ -86,7 +88,7 @@ public class TrespassWarning : MonoBehaviour
         if (money != null) money.CurrentMoney -= penalty;
 
         PlayerController player = FindAnyObjectByType<PlayerController>();
-        if (GuardManager.Instance != null) GuardManager.Instance.TeleportPlayerToClosestSafeZone(player);
+        if (GuardManager.Instance != null) GuardManager.Instance.TeleportPlayerForZone(player, returnZone);
         else Debug.LogWarning("[TrespassWarning] No GuardManager in the scene; can't teleport the player.");
     }
 

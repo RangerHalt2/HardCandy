@@ -19,10 +19,14 @@ public class PrisonZone : MonoBehaviour
     [Tooltip("Roaming waypoints")]
     [SerializeField] private List<Transform> roamWaypoints = new List<Transform>();
 
+    [Tooltip("Where a player caught by this zone's guards is sent. Put it somewhere safe, e.g. just outside the zone. Leave empty to send them to the nearest Unrestricted zone instead")]
+    [SerializeField] private Transform playerReturnPoint;
+
     public string ZoneName => zoneName;
     public SecurityLevel SecurityLevel => securityLevel;
     public IReadOnlyList<Transform> SpawnPoints => spawnPoints;
     public IReadOnlyList<Transform> RoamWaypoints => roamWaypoints;
+    public Transform PlayerReturnPoint => playerReturnPoint;
 
     public Transform GetSpawnPoint(int index)
     {
@@ -55,6 +59,13 @@ public class PrisonZone : MonoBehaviour
         // Visual indicator in the Scene view for your whitebox layout
         Gizmos.color = (securityLevel != null) ? securityLevel.DebugZoneColor : Color.gray;
         Gizmos.DrawWireCube(transform.position, Vector3.one * 1.5f);
+
+        if (playerReturnPoint != null)
+        {
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawWireSphere(playerReturnPoint.position, 0.5f);
+            Gizmos.DrawLine(transform.position, playerReturnPoint.position);
+        }
 
         if (roamWaypoints == null) return;
 
