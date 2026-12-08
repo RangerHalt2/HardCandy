@@ -8,6 +8,15 @@ public class PrisonZone : MonoBehaviour
 
     public static PrisonZone CurrentPlayerZone { get; private set; }
 
+    private static readonly List<PrisonZone> playerZones = new List<PrisonZone>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        playerZones.Clear();
+        CurrentPlayerZone = null;
+    }
+
     [Header("Zone Configuration")]
     [SerializeField] private string zoneName = "Block A";
     [SerializeField] private SecurityLevel securityLevel;
@@ -39,18 +48,29 @@ public class PrisonZone : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<PlayerController>() != null)
-        {
-            CurrentPlayerZone = this;
-        }
+        if (other.GetComponent<PlayerController>() == null) return;
+
+        playerZones.Remove(this);
+        playerZones.Add(this);
+        CurrentPlayerZone = this;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.GetComponent<PlayerController>() != null && CurrentPlayerZone == this)
-        {
-            CurrentPlayerZone = null;
-        }
+        if (other.GetComponent<PlayerController>() != null) LeaveZone();
+    }
+
+    private void OnDisable()
+    {
+        LeaveZone();
+    }
+
+    private void LeaveZone()
+    {
+        playerZones.Remove(this);
+        playerZones.RemoveAll(z => z == null);
+        if (CurrentPlayerZone == this || CurrentPlayerZone == null)
+            CurrentPlayerZone = playerZones.Count > 0 ? playerZones[playerZones.Count - 1] : null;
     }
 
 

@@ -32,9 +32,17 @@ E - interact (prompt will appear)
 (UI) Left Click & Hold - Drag Items from Inventory to Containers and vice-versa
 ESC - Puase or Leave crafting menu
 
+Explanations & Information
+Candy Ingredients can be hard to find, I will list where they can be found:
+- Citric Acid - Corner of the showers
+- Bag of Sugar - In line at the dining hall for food
+- Rock Candy - A frier in the kitchen
+- Chocolate - A barrel in the Hospital Ward
 
 Known Bugs
--
+- ESC while speaking to a prisoner will break the UIs; this can be fixed by talking to another NPC and leaving their menu properly
+- Standing on tables/objects will break the guards ability to reach you in restricted or prohibited zone
+- NPCs can clog each other on the stairs
 
 
 Third-Party Assets and Credits
