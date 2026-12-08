@@ -18,7 +18,7 @@ MonoBehaviour:
   IngredientTraits:
   - {fileID: 11400000, guid: a4acf905dff39274ca5c090464e9e094, type: 2}
   IsContraband: 0
-  ModelPrefab: {fileID: 919132149155446097, guid: 32ce649ae284bdb46ac8372db9b2575d, type: 3}
+  ModelPrefab: {fileID: 919132149155446097, guid: e04741006d6b5f2488e12eb204e71636, type: 3}
   ModelOffset: {x: 0, y: 0, z: 0}
   ModelRotation: {x: 0, y: 0, z: 0}
   ModelScale: 1
