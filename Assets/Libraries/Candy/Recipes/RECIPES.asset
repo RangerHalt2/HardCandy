@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b281d7bde43cdc428444d286aa2bb42, type: 3}
+  m_Name: RECIPES
+  m_EditorClassIdentifier: Assembly-CSharp::CandyRecipeBook_ScriptableObjects
+  Recipes:
+  - {fileID: 11400000, guid: b947d72a0900427478a6e16adddeeb64, type: 2}
+  - {fileID: 11400000, guid: c7a1b5838b599fe46b468a183d3a68ad, type: 2}
+  - {fileID: 11400000, guid: 7bdfa28860ea48046901a659a34e3cca, type: 2}

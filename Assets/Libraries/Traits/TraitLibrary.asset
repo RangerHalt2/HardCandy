@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85132e9fb096b2e4fad0229a735b938e, type: 3}
+  m_Name: TraitLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::TraitLibrary_ScriptableObjects
+  traits:
+  - {fileID: 11400000, guid: cafa91f80272ba242a9b680ca34ad54d, type: 2}
+  - {fileID: 11400000, guid: df4bd0540017f404c9faad0f5f2d3443, type: 2}
+  - {fileID: 11400000, guid: a4acf905dff39274ca5c090464e9e094, type: 2}
+  - {fileID: 11400000, guid: 3704fc041c6d04a40aa1c82f26120b6a, type: 2}

@@ -1,0 +1,32 @@
+{
+	"lines": [
+		{
+			"sentence": "Hey, you got that candy yet?",
+			"choices": [
+				{
+					"choiceText": "Yeah, I got that candy.",
+					"nextLineIndex": 1
+				},
+				{
+					"choiceText": "Let's meet up later.",
+					"nextLineIndex": 2
+				},
+				{
+					"choiceText": "Ahh not yet, sorry...",
+					"nextLineIndex": -1
+				}
+			]
+		},
+		{
+			"sentence": "I'll give you extra if it's my favorite",
+			"nextLineIndex": -1,
+			"outcome": true
+		},
+		{
+			"sentence": "Sure. When and where?",
+			"nextLineIndex": -1,
+			"outcome": true,
+			"outcomeKey": "meetup"
+		}
+	]
+}
